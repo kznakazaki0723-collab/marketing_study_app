@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>マーケティング検定1級 学習アプリ</title>
+<style>
+  :root {
+    --navy: #1a2a4a;
+    --gold: #c8a84b;
+    --blue: #2d6aad;
+    --light-blue: #e8f0fb;
+    --green: #2e7d52;
+    --light-green: #e8f5ee;
+    --red: #c0392b;
+    --light-red: #fdf0ee;
+    --gray: #f4f5f7;
+    --border: #dde1e9;
+    --text: #1e2533;
+    --text-sub: #5a6070;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Yu Gothic UI", "游ゴシック UI", "Hiragino Sans", "Meiryo", sans-serif;
+    background: #f0f2f5;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ========== ヘッダー ========== */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 24px;
+    padding-left: max(24px, env(safe-area-inset-left));
+    padding-right: max(24px, env(safe-area-inset-right));
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  header h1 { font-size: 18px; font-weight: 700; }
+  header span { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 1px; }
+  .header-right { margin-left: auto; display: flex; gap: 8px; }
+  .badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ========== ナビ ========== */
+  nav {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    padding: 14px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-sub);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  nav button:hover { color: var(--blue); }
+  nav button.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+    font-weight: 700;
+  }
+
+  /* ========== メインコンテンツ ========== */
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ========== カード ========== */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light-blue);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ========== ダッシュボード ========== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .stat-box .num { font-size: 32px; font-weight: 700; color: var(--blue); }
+  .stat-box .label { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
+
+  .theme-progress {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .theme-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .theme-box:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(45,106,173,0.15); }
+  .theme-box h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .theme-box p { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+  .progress-bar { background: var(--gray); border-radius: 4px; height: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 4px; transition: width 0.5s; }
+
+  /* ========== インプット学習 ========== */
+  .theme-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .theme-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--text-sub);
+    transition: all 0.2s;
+  }
+  .theme-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  .theory-section { margin-bottom: 24px; }
+  .theory-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--blue);
+  }
+  .theory-section h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 12px 0 6px;
+  }
+  .theory-section p { font-size: 14px; line-height: 1.8; color: var(--text); margin-bottom: 8px; }
+  .theory-section ul, .theory-section ol {
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .theory-section li { margin-bottom: 4px; }
+
+  .keyword-box {
+    background: var(--light-blue);
+    border: 1px solid #b3c8e8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .keyword-box strong { color: var(--blue); }
+
+  .caution-box {
+    background: #fffbea;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .caution-box strong { color: #8a6800; }
+
+  .example-box {
+    background: var(--light-green);
+    border: 1px solid #9fd4b8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--navy); color: #fff; padding: 10px 12px; text-align: left; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: var(--light-blue); }
+
+  /* ========== 問題集 ========== */
+  .q-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .q-filter button {
+    padding: 6px 14px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-sub);
+    transition: all 0.2s;
+  }
+  .q-filter button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .question-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .q-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .q-header:hover { background: var(--gray); }
+  .q-num {
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .q-theme-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tag-1 { background: #e3edfb; color: #1d4e9f; }
+  .tag-2 { background: #fce8e0; color: #9d3a1a; }
+  .tag-3 { background: #e4f4ec; color: #1d6640; }
+  .tag-4 { background: #fdf4e0; color: #8a5c00; }
+  .tag-ex { background: #f0e8fb; color: #6a1d9d; }
+
+  .q-text { font-size: 14px; line-height: 1.7; flex: 1; }
+  .q-keywords { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
+  .q-keywords span { color: var(--blue); font-weight: 600; }
+
+  .q-body { display: none; border-top: 1px solid var(--border); }
+  .q-body.open { display: block; }
+
+  .q-hint {
+    padding: 12px 20px;
+    background: var(--light-blue);
+    font-size: 13px;
+    color: #1a3a6a;
+  }
+
+  .q-answer {
+    padding: 16px 20px;
+    background: #fff;
+  }
+  .q-answer h4 { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+  .q-answer p, .q-answer li { font-size: 13px; line-height: 1.8; }
+  .q-answer ul { padding-left: 18px; }
+
+  .self-check {
+    padding: 12px 20px;
+    background: var(--gray);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .self-check span { font-size: 13px; font-weight: 600; color: var(--text-sub); }
+  .btn-ok { background: var(--green); color: #fff; border: none; padding: 7px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-family: inherit; font-weight: 600; }
+  .btn-ng { background: var(--red); color: #fff; border: none; padding: 7px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-family: inherit; font-weight: 600; }
+  .btn-show { background: var(--blue); color: #fff; border: none; padding: 7px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-family: inherit; font-weight: 600; }
+  .status-badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 10px; margin-left: auto; }
+  .status-ok { background: var(--light-green); color: var(--green); }
+  .status-ng { background: var(--light-red); color: var(--red); }
+
+  /* ========== フラッシュカード ========== */
+  .flashcard-container { text-align: center; padding: 20px 0; }
+  .flashcard {
+    background: #fff;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    padding: 40px 32px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .flashcard:hover { box-shadow: 0 8px 24px rgba(45,106,173,0.15); }
+  .flashcard .fc-front { font-size: 24px; font-weight: 700; color: var(--navy); }
+  .flashcard .fc-hint { font-size: 13px; color: var(--text-sub); margin-top: 8px; }
+  .flashcard .fc-back { font-size: 15px; line-height: 1.8; color: var(--text); text-align: left; display: none; }
+  .flashcard.flipped .fc-front, .flashcard.flipped .fc-hint { display: none; }
+  .flashcard.flipped .fc-back { display: block; }
+  .flashcard .tap-hint {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 11px;
+    color: #aaa;
+  }
+  .fc-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .fc-controls button {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-prev { background: var(--gray); color: var(--text); }
+  .btn-next { background: var(--navy); color: #fff; }
+  .fc-progress { font-size: 14px; color: var(--text-sub); margin-bottom: 16px; }
+
+  /* ========== 試験傾向 ========== */
+  .trend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .trend-item {
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .trend-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .trend-item p { font-size: 13px; line-height: 1.7; color: var(--text-sub); }
+
+  /* ========== タッチ操作全般 ========== */
+  button, .theme-box, .flashcard, .q-header, .theme-tab {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* ========== レスポンシブ（タブレット） ========== */
+  @media (max-width: 600px) {
+    .trend-grid { grid-template-columns: 1fr; }
+    .flashcard { padding: 28px 20px; }
+    .flashcard .fc-front { font-size: 20px; }
+  }
+
+  /* ========== iPhone対応（480px以下） ========== */
+  @media (max-width: 480px) {
+    /* ヘッダー */
+    header { padding: 10px 14px; gap: 10px; }
+    header h1 { font-size: 15px; }
+    .badge { display: none; }
+
+    /* ナビ */
+    nav { -webkit-overflow-scrolling: touch; }
+    nav button { padding: 12px 14px; font-size: 13px; min-height: 44px; }
+
+    /* コンテナ */
+    .container { padding: 12px 10px; }
+
+    /* カード */
+    .card { padding: 14px; border-radius: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 14px; margin-bottom: 12px; }
+
+    /* 統計ボックス */
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .stat-box { padding: 12px 8px; }
+    .stat-box .num { font-size: 24px; }
+    .stat-box .label { font-size: 11px; }
+
+    /* テーマ進捗 */
+    .theme-progress { grid-template-columns: 1fr !important; gap: 8px; }
+    .theme-box { padding: 12px; }
+    .theme-box h3 { font-size: 13px; margin-bottom: 4px; }
+    .theme-box p { font-size: 11px; margin-bottom: 8px; }
+
+    /* インプット学習 */
+    .theme-tabs { gap: 6px; margin-bottom: 14px; }
+    .theme-tab { padding: 8px 12px; font-size: 12px; min-height: 36px; }
+    .theory-section h3 { font-size: 14px; }
+    .theory-section h4 { font-size: 13px; }
+    .theory-section p,
+    .theory-section li { font-size: 13px; line-height: 1.7; }
+    .keyword-box, .caution-box, .example-box {
+      padding: 10px 12px; font-size: 13px;
+    }
+
+    /* テーブル */
+    table { font-size: 12px; }
+    th, td { padding: 7px 8px; }
+
+    /* 問題演習 */
+    .q-filter { gap: 6px; margin-bottom: 14px; }
+    .q-filter button { padding: 8px 11px; font-size: 12px; min-height: 36px; }
+
+    .q-header { padding: 12px 12px; gap: 8px; flex-wrap: wrap; }
+    .q-num { font-size: 11px; padding: 3px 8px; }
+    .q-theme-tag { display: none; }
+    .q-text { font-size: 13px; min-width: 0; }
+    .q-keywords { font-size: 11px; }
+    #arrow-{ font-size: 16px; }
+
+    /* 自己採点ボタン */
+    .self-check {
+      padding: 12px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .self-check span { text-align: center; font-size: 12px; }
+    .btn-ok, .btn-ng, .btn-show {
+      padding: 12px 8px;
+      font-size: 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .status-badge { font-size: 11px; text-align: center; padding: 4px 8px; }
+    .q-answer { padding: 14px 12px; }
+    .q-answer p, .q-answer li { font-size: 13px; line-height: 1.7; }
+    .q-hint { padding: 10px 12px; font-size: 13px; }
+
+    /* フラッシュカード */
+    .flashcard {
+      padding: 24px 16px;
+      min-height: 160px;
+      border-radius: 12px;
+    }
+    .flashcard .fc-front { font-size: 18px; text-align: center; }
+    .flashcard .fc-hint { font-size: 12px; }
+    .flashcard .fc-back { font-size: 13px; line-height: 1.7; }
+    .flashcard .tap-hint { font-size: 10px; bottom: 8px; right: 12px; }
+    .fc-progress { font-size: 13px; }
+    .fc-controls { gap: 8px; }
+    .fc-controls button {
+      padding: 12px 14px;
+      font-size: 13px;
+      min-height: 44px;
+      flex: 1;
+      max-width: 120px;
+    }
+
+    /* 試験傾向 */
+    .trend-grid { grid-template-columns: 1fr; gap: 10px; }
+    .trend-item { padding: 12px; }
+    .trend-item h4 { font-size: 13px; }
+    .trend-item p { font-size: 12px; }
+  }
+
+  /* ========== iPhoneSE（320px）追加対応 ========== */
+  @media (max-width: 340px) {
+    .theme-tab { padding: 7px 9px; font-size: 11px; }
+    .q-filter button { padding: 7px 9px; font-size: 11px; }
+    .fc-controls button { padding: 10px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <span>マーケティング検定</span>
+    <h1>1級 学習アプリ</h1>
+  </div>
+  <div class="header-right">
+    <div class="badge">2026年度対策</div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home')">🏠 ホーム</button>
+  <button onclick="showPage('input')">📖 インプット学習</button>
+  <button onclick="showPage('quiz')">✏️ 問題演習</button>
+  <button onclick="showPage('flash')">🃏 フラッシュカード</button>
+  <button onclick="showPage('trend')">📊 試験傾向</button>
+</nav>
+
+<!-- ===== ホーム ===== -->
+<div id="home" class="page active">
+  <div class="container">
+
+    <div class="card">
+      <div class="card-title">📈 学習進捗ダッシュボード</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="num" id="stat-total">0</div><div class="label">演習問題数</div></div>
+        <div class="stat-box"><div class="num" id="stat-ok">0</div><div class="label">理解済み ✓</div></div>
+        <div class="stat-box"><div class="num" id="stat-ng">0</div><div class="label">要復習 ✗</div></div>
+        <div class="stat-box"><div class="num" id="stat-rate">-</div><div class="label">正答率</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗂️ テーマ別進捗</div>
+      <div class="theme-progress" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="theme-box" onclick="goToTheme(1)"><h3>①STP戦略</h3><p>セグメント / ターゲティング / ポジショニング / リキッド消費</p><div class="progress-bar"><div class="progress-fill" id="prog-1" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(2)"><h3>②消費者行動</h3><p>知覚 / 選択的歪曲 / 認知的不協和 / 関与度</p><div class="progress-bar"><div class="progress-fill" id="prog-2" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(3)"><h3>③製品戦略</h3><p>属性5層 / PLC / 新製品開発 / コモディティ化</p><div class="progress-bar"><div class="progress-fill" id="prog-3" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(4)"><h3>④価格戦略</h3><p>損益分岐点 / カニバリ / 規模の経済 / 経験曲線</p><div class="progress-bar"><div class="progress-fill" id="prog-4" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(5)"><h3>⑤マーケ基礎</h3><p>定義 / 近視眼 / SWOT / 市場志向</p><div class="progress-bar"><div class="progress-fill" id="prog-5" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(6)"><h3>⑥リサーチ</h3><p>定量 / 定性 / 1次・2次データ</p><div class="progress-bar"><div class="progress-fill" id="prog-6" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(7)"><h3>⑦ブランド戦略</h3><p>エクイティ / 認知・連想 / 拡張</p><div class="progress-bar"><div class="progress-fill" id="prog-7" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(8)"><h3>⑧流通・チャネル</h3><p>長さ・幅 / 小売業態 / オムニチャネル</p><div class="progress-bar"><div class="progress-fill" id="prog-8" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(9)"><h3>⑨プロモーション</h3><p>IMC / 広告・PR / プッシュ・プル</p><div class="progress-bar"><div class="progress-fill" id="prog-9" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(10)"><h3>⑩競争戦略</h3><p>5フォース / 差別化 / 競争地位別戦略</p><div class="progress-bar"><div class="progress-fill" id="prog-10" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(11)"><h3>⑪事業戦略</h3><p>アンゾフ / BCG・PPM / 事業定義</p><div class="progress-bar"><div class="progress-fill" id="prog-11" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(12)"><h3>⑫CRM・関係性</h3><p>CLV / RFM / ロイヤルティ</p><div class="progress-bar"><div class="progress-fill" id="prog-12" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(13)"><h3>⑬サービス</h3><p>IHIP / SERVQUAL / 7P</p><div class="progress-bar"><div class="progress-fill" id="prog-13" style="width:0%"></div></div></div>
+        <div class="theme-box" onclick="goToTheme(14)"><h3>⑭デジタル・CSR</h3><p>デジタル / グローバル / CSR・CSV</p><div class="progress-bar"><div class="progress-fill" id="prog-14" style="width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚡ 試験攻略のポイント</div>
+      <div class="keyword-box">
+        <strong>記述式論述のコツ</strong>：問題に指定されたキーワードを必ず使い、定義→具体例→論述の流れで書く
+      </div>
+      <div class="caution-box">
+        <strong>昨年の落とし穴</strong>：概念の定義が曖昧なまま論述すると減点。「コモディティ化」「認知的不協和」など用語の正確な定義を先に書く習慣をつける
+      </div>
+      <div class="example-box">
+        ✅ 勉強の順番：インプット学習でテーマを理解 → フラッシュカードでキーワードを暗記 → 問題演習で記述練習 → 弱点をインプットに戻って補強
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== インプット学習 ===== -->
+<div id="input" class="page">
+  <div class="container">
+    <div class="theme-tabs">
+      <button class="theme-tab active" onclick="showTheme(1, this)">①STP戦略</button>
+      <button class="theme-tab" onclick="showTheme(2, this)">②消費者行動</button>
+      <button class="theme-tab" onclick="showTheme(3, this)">③製品戦略</button>
+      <button class="theme-tab" onclick="showTheme(4, this)">④価格戦略</button>
+      <button class="theme-tab" onclick="showTheme(5, this)">⑤マーケ基礎</button>
+      <button class="theme-tab" onclick="showTheme(6, this)">⑥リサーチ</button>
+      <button class="theme-tab" onclick="showTheme(7, this)">⑦ブランド</button>
+      <button class="theme-tab" onclick="showTheme(8, this)">⑧流通・チャネル</button>
+      <button class="theme-tab" onclick="showTheme(9, this)">⑨プロモーション</button>
+      <button class="theme-tab" onclick="showTheme(10, this)">⑩競争戦略</button>
+      <button class="theme-tab" onclick="showTheme(11, this)">⑪事業戦略</button>
+      <button class="theme-tab" onclick="showTheme(12, this)">⑫CRM</button>
+      <button class="theme-tab" onclick="showTheme(13, this)">⑬サービス</button>
+      <button class="theme-tab" onclick="showTheme(14, this)">⑭デジタル・CSR</button>
+    </div>
+
+    <!-- テーマ1 -->
+    <div id="theme-1" class="card">
+      <div class="card-title">📌 テーマ1｜市場細分化・マーケティング戦略</div>
+
+      <div class="theory-section">
+        <h3>1-1　3C分析</h3>
+        <p>3C分析は自社の競争優位を発見するためのフレームワーク。「Customer（顧客）・Competitor（競合）・Company（自社）」の3つを分析する。</p>
+        <div class="keyword-box">
+          <strong>【出題ポイント】「3Cは何の落語か？」</strong><br>
+          ここでの「落語」は比喩的な問いで、3Cが「3つの視点で語る物語（フレームワーク）」であることを問うているとみられる。<br>
+          正確には：<strong>「状況分析（Situational Analysis）」のフレームワーク</strong>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>要素</th><th>英語</th><th>分析内容</th></tr>
+            <tr><td><strong>顧客</strong></td><td>Customer</td><td>市場規模・成長性・顧客ニーズ・購買行動</td></tr>
+            <tr><td><strong>競合</strong></td><td>Competitor</td><td>競合他社の戦略・強み・弱み・参入障壁</td></tr>
+            <tr><td><strong>自社</strong></td><td>Company</td><td>自社の強み・弱み・資源・コア・コンピタンス</td></tr>
+          </table>
+        </div>
+
+        <h4>マーケティングミックス・差別化との関連</h4>
+        <p>3C分析 → 自社の強みと顧客ニーズの交点（KSF）を発見 → 競合と差別化した<strong>マーケティングミックス（4P）</strong>を設計 → 売上・利益を獲得するという流れ。</p>
+        <div class="example-box">
+          📝 論述テンプレート：「マーケティングミックスは、3C分析によって明確化した顧客ニーズ・競合状況・自社能力を踏まえ、製品（Product）・価格（Price）・流通（Place）・プロモーション（Promotion）を最適に組み合わせることで競合との差別化を実現し、売上最大化を図るために必要となる。」
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>1-2　セグメンテーション変数（デモ・ジオ・サイコ・行動）</h3>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>変数</th><th>概要</th><th>具体例</th></tr>
+            <tr><td><strong>デモグラフィック</strong></td><td>人口統計的変数</td><td>年齢・性別・所得・職業・家族構成・学歴</td></tr>
+            <tr><td><strong>ジオグラフィック</strong></td><td>地理的変数</td><td>地域・都市規模・気候・人口密度</td></tr>
+            <tr><td><strong>サイコグラフィック</strong></td><td>心理的変数</td><td>ライフスタイル・価値観・パーソナリティ</td></tr>
+            <tr><td><strong>行動変数</strong></td><td>行動的変数</td><td>使用頻度・ロイヤルティ・購買状況・便益</td></tr>
+          </table>
+        </div>
+
+        <div class="keyword-box">
+          <strong>出題例「具体例を2個」の答え方</strong><br>
+          デモ例：「年収800万円以上の40代男性向けに高級スーツを販売する」<br>
+          サイコ例：「環境意識が高いミレニアル世代向けにオーガニック食品を販売する」<br>
+          行動例：「週3回以上利用するヘビーユーザーに会員優待を提供する」
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>1-3　有効なセグメントの条件</h3>
+        <p>セグメントが実際に使えるかどうかを判断する5つの基準（問題13のキーワード「反応・コスト・規模・売上」を含む）：</p>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>条件</th><th>内容</th><th>試験キーワードとの対応</th></tr>
+            <tr><td><strong>測定可能性</strong></td><td>規模・特性を測定・定量化できる</td><td>セグメント規模</td></tr>
+            <tr><td><strong>規模・収益性</strong></td><td>マーケティング活動に見合う十分な規模と利益がある</td><td>規模・売上</td></tr>
+            <tr><td><strong>アクセス可能性</strong></td><td>そのセグメントに到達・アプローチできる</td><td>コスト</td></tr>
+            <tr><td><strong>差別化可能性</strong></td><td>他セグメントと異なる反応を示す</td><td>マーケティングへの反応</td></tr>
+            <tr><td><strong>実行可能性</strong></td><td>自社の資源でセグメントを攻略できる</td><td>コスト</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>1-4　リキッド消費</h3>
+        <p><strong>リキッド消費（Liquid Consumption）</strong>：社会学者ジグムント・バウマンの「液状近代」から派生した概念。消費者が製品やサービスを所有・固定するのではなく、流動的・一時的に利用する消費行動。</p>
+
+        <h4>具体例</h4>
+        <ul>
+          <li>音楽：CDを買う → Spotifyで流す（所有→利用）</li>
+          <li>映像：DVDを買う → Netflixで視聴</li>
+          <li>移動：車を買う → カーシェア・タクシー配車</li>
+          <li>ファッション：洋服を買う → レンタルファッション</li>
+        </ul>
+
+        <h4>今後の方向性とセグメント細分化の程度</h4>
+        <div class="keyword-box">
+          <strong>今後の方向性</strong>：①所有から利用（アクセス経済）へのシフトが加速　②サブスクリプション型ビジネスの拡大　③個人の好み・状況に応じたカスタマイズ需要増<br><br>
+          <strong>セグメント細分化の程度</strong>：リキッド消費ではライフスタイルや利用状況が多様化するため、従来のデモグラフィック変数では捉えにくくなる。→ <strong>行動変数・サイコグラフィック変数による細分化が有効</strong>。さらには「個人単位（セグメント・オブ・ワン）」に向かう
+        </div>
+      </div>
+    </div>
+
+    <!-- テーマ2 -->
+    <div id="theme-2" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ2｜消費者行動</div>
+
+      <div class="theory-section">
+        <h3>2-1　知覚の3つのメカニズム</h3>
+        <p>消費者は毎日大量の情報にさらされるが、すべてを等しく処理するわけではない。3つの選択的プロセスが働く：</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>プロセス</th><th>定義</th><th>マーケティング事例</th></tr>
+            <tr><td><strong>選択的注意</strong></td><td>自分に関連ある情報だけに注意を向ける</td><td>欲しい車の広告だけ目に入る</td></tr>
+            <tr><td><strong>選択的歪曲</strong>⭐</td><td>既存の信念に合うよう情報を解釈・歪める</td><td>好きなブランドの批判は「言いがかり」と思う</td></tr>
+            <tr><td><strong>選択的保持</strong></td><td>信念を支持する情報だけを記憶に残す</td><td>気に入った製品の良い点だけ覚えている</td></tr>
+          </table>
+        </div>
+        <div class="keyword-box">
+          <strong>選択的歪曲（出題）の定義</strong>：消費者が受け取った情報を、自分の既存の信念・態度・期待に沿うように解釈・変形する知覚的メカニズム。同じ情報でも受け手の先入観によって異なる意味に解釈される。
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>2-2　認知的不協和（出題：問題24）</h3>
+        <p><strong>認知的不協和（Cognitive Dissonance）</strong>：L.フェスティンガー（1957年）が提唱。互いに矛盾する2つ以上の認知（信念・態度・行動）が同時に存在するとき生じる心理的不快感・緊張状態。</p>
+
+        <h4>購買後の認知的不協和（Purchase Dissonance）</h4>
+        <div class="example-box">
+          例：高額なゴルフクラブを購入した直後、「本当に必要だったか」「もっと安い別製品の方がよかったのでは」という不安・後悔が生じる状態。
+        </div>
+
+        <h4>マーケティングへの応用</h4>
+        <ul>
+          <li><strong>購入前</strong>：十分な情報提供で不協和を予防（比較しやすい製品情報、明確な根拠）</li>
+          <li><strong>購入後</strong>：フォローアップメール・保証・アフターサービスで不安を解消</li>
+          <li><strong>レビュー・口コミ活用</strong>：「正しい買い物をした」という確信を強化</li>
+        </ul>
+
+        <div class="caution-box">
+          <strong>試験頻出ポイント</strong>：認知的不協和は「購買後」に特に強く発生する。高額品・関与度の高い製品ほど強い不協和が生じる。
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>2-3　購買意思決定プロセス</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>ステップ</th><th>内容</th></tr>
+            <tr><td>①問題認識</td><td>現状と理想の差（ニーズ）を認識</td></tr>
+            <tr><td>②情報探索</td><td>内部情報（記憶）と外部情報（広告・口コミ）を探す</td></tr>
+            <tr><td>③代替案評価</td><td>評価基準（属性）をもとに選択肢を比較</td></tr>
+            <tr><td>④購買決定</td><td>最も評価の高い製品を選択・購買</td></tr>
+            <tr><td>⑤購買後行動</td><td>満足/不満 → 再購買・クチコミ・苦情 or 認知的不協和</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- テーマ3 -->
+    <div id="theme-3" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ3｜製品管理・コモディティ化</div>
+
+      <div class="theory-section">
+        <h3>3-1　製品の属性5層モデル（Kotler）</h3>
+        <p>製品の価値を5つの層で把握するコトラーのモデル。競合との差別化はどの層で戦うかを示す：</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>層</th><th>名称</th><th>定義</th><th>例（スマートフォン）</th></tr>
+            <tr><td>1</td><td><strong>コア便益</strong><br>Core Benefit</td><td>顧客が本当に求める根本的な便益</td><td>「いつでも誰とでも繋がれる」</td></tr>
+            <tr><td>2</td><td><strong>基本製品</strong><br>Basic Product</td><td>便益を実現する物理的な基本形態</td><td>通話・メール機能のある端末</td></tr>
+            <tr><td>3</td><td><strong>期待製品</strong><br>Expected Product</td><td>顧客が当然期待する属性・条件</td><td>高画質カメラ、長時間バッテリー</td></tr>
+            <tr><td>4</td><td><strong>拡張製品</strong><br>Augmented Product</td><td>期待を超える付加価値・サービス</td><td>24時間サポート、保証・下取りサービス</td></tr>
+            <tr><td>5</td><td><strong>潜在製品</strong><br>Potential Product</td><td>将来的に実現しうる拡張・変化</td><td>AR/VR統合、ヘルスモニタリング</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>3-2　コモディティ化の要因</h3>
+        <p>コモディティ化とは、差別化が失われ価格だけで競争するようになる現象。需要側・供給側の両視点で説明できることが試験のポイント。</p>
+
+        <div class="keyword-box">
+          <strong>需要側の要因</strong>
+          <ul>
+            <li>消費者が製品品質の差を認識できなくなる（品質水準の底上げ）</li>
+            <li>価格感度が上昇し、ブランドより価格で選ぶ行動が増える</li>
+            <li>製品の基本性能が「当たり前」になり差別化ポイントが減少</li>
+          </ul>
+        </div>
+
+        <div class="keyword-box">
+          <strong>供給側の要因</strong>
+          <ul>
+            <li>技術の普及・オープン化により模倣が容易になる</li>
+            <li>参入障壁の低下（製造コスト低下、規制緩和）</li>
+            <li>グローバル競争の激化による価格圧力</li>
+            <li>製品ライフサイクルの成熟・衰退段階への移行</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>3-3　コモディティ化が進むと市場はどうなるか</h3>
+        <ul>
+          <li>価格競争の激化（値下げ合戦）→ 業界全体の利益率低下</li>
+          <li>シェア争いが激しくなり、体力のない企業が撤退</li>
+          <li>市場は少数の大手による寡占化が進む</li>
+          <li>差別化できない企業は価格以外の競争手段を失う</li>
+        </ul>
+        <div class="caution-box">
+          <strong>ポーターの視点</strong>：コモディティ化市場では「競争の激化」「買い手の交渉力の増大」「代替品の脅威」が同時に高まり、業界収益性が低下する（5フォース分析）
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>3-4　コモディティ化脱却戦略（多面的に）</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>視点</th><th>戦略</th><th>事例</th></tr>
+            <tr><td><strong>製品革新</strong></td><td>新機能・新技術で再差別化</td><td>ダイソン（羽根なし扇風機）</td></tr>
+            <tr><td><strong>ブランド構築</strong></td><td>感情的価値・信頼によるプレミアム化</td><td>アップル（デザイン・エコシステム）</td></tr>
+            <tr><td><strong>サービス化</strong></td><td>拡張製品・潜在製品領域での付加価値提供</td><td>コマツ（建機＋稼働管理IoT）</td></tr>
+            <tr><td><strong>ニッチ特化</strong></td><td>特定セグメントへの深化で価格競争を避ける</td><td>地域密着型専門店</td></tr>
+            <tr><td><strong>顧客関係強化</strong></td><td>CRM・ロイヤルティプログラムで囲い込み</td><td>ポイントカード・サブスク</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- テーマ4 -->
+    <div id="theme-4" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ4｜価格戦略</div>
+
+      <div class="theory-section">
+        <h3>4-1　損益分岐点販売量</h3>
+        <div class="keyword-box">
+          <strong>損益分岐点販売量（BEP: Break-Even Point）</strong>：固定費を限界利益で回収するちょうど利益ゼロになる販売量
+        </div>
+
+        <h4>計算式</h4>
+        <div class="example-box">
+          BEP販売量 = 固定費 ÷ （販売単価 − 変動費単位）<br><br>
+          BEP売上高 = 固定費 ÷ 限界利益率<br>
+          　　　　　 = 固定費 ÷ （1 − 変動費率）<br><br>
+          <strong>例題</strong>：固定費100万円、単価1,000円、変動費600円<br>
+          → BEP販売量 = 1,000,000 ÷ (1,000 − 600) = <strong>2,500個</strong>
+        </div>
+
+        <h4>マーケティング的意義</h4>
+        <ul>
+          <li>価格設定の下限を把握する</li>
+          <li>キャンペーン・割引の実施可否を判断する基準</li>
+          <li>新製品の採算性を事前評価する</li>
+        </ul>
+      </div>
+
+      <div class="theory-section">
+        <h3>4-2　カニバリゼーション（共食い）</h3>
+        <p><strong>カニバリゼーション</strong>：自社の新製品・プロモーションが、自社の既存製品の売上を侵食する現象。</p>
+
+        <div class="keyword-box">
+          <strong>交差弾力性（Cross-Price Elasticity）</strong>：ある製品Aの価格変化が、別製品Bの需要量に与える影響の度合い<br><br>
+          交差弾力性 = （製品Bの需要変化率）÷（製品Aの価格変化率）<br><br>
+          ・正の値 → 代替財（AとBが競合、カニバリが起きやすい）<br>
+          ・負の値 → 補完財（AとBが一緒に使われる）<br>
+          ・ゼロに近い → 独立財
+        </div>
+
+        <div class="example-box">
+          例：コーラAの価格を10%下げたとき、コーラBの需要が5%減少 → 交差弾力性 = −5% ÷ 10% = −0.5（補完財っぽい）<br>
+          ※ カニバリの場合は、自社新製品導入で旧製品の需要が食われるケース（価格差・性能差が小さいほど起きやすい）
+        </div>
+
+        <h4>カニバリの判断・対策</h4>
+        <ul>
+          <li>新製品が旧製品の需要を侵食しても、市場全体を拡大できるなら許容される</li>
+          <li>差別化（ターゲット・価格帯・機能）でカニバリを最小化</li>
+        </ul>
+      </div>
+
+      <div class="theory-section">
+        <h3>4-3　規模の経済 vs 経験曲線効果</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>概念</th><th>定義</th><th>要因</th></tr>
+            <tr><td><strong>規模の経済</strong><br>Economies of Scale</td><td>生産規模（数量）が拡大すると単位あたりコストが低下する</td><td>固定費の分散・一括購買・設備効率化</td></tr>
+            <tr><td><strong>経験曲線効果</strong><br>Experience Curve</td><td>累積生産量が増えると単位あたりコストが低下する</td><td>学習効果・工程改善・スキル蓄積</td></tr>
+          </table>
+        </div>
+
+        <div class="keyword-box">
+          <strong>共通点</strong>：どちらも生産量の増加に伴いコストが下がる→ コスト競争優位の源泉<br><br>
+          <strong>違い</strong>：<br>
+          ・規模の経済 = 「ある時点での生産量の大きさ」がポイント（スタティック）<br>
+          ・経験曲線効果 = 「時間をかけた累積経験量」がポイント（ダイナミック）<br>
+          → 規模の経済は今すぐ大量生産すれば効果、経験曲線は長期間作り続けた企業に有利
+        </div>
+        <div class="caution-box">
+          <strong>記述の注意点</strong>：「規模の経済は同一期間の生産量、経験曲線は時間を通じた累積量」という違いを明確に書くこと
+        </div>
+      </div>
+
+      <div class="theory-section">
+        <h3>4-4　ポテチの実質値下げ（内容量削減）を行う理由</h3>
+        <p>価格を変えずに内容量を減らす「実質値上げ」の逆が「実質値下げ（内容量増加）」。値下げ時に「明示的な価格引き下げ」でなく「内容量増加」を選ぶ理由：</p>
+
+        <h4>消費者行動の視点</h4>
+        <ul>
+          <li><strong>価格の硬直性（プライス・スティッキネス）</strong>：消費者は価格変化より量変化に鈍感。端数価格・慣れ親しんだ価格帯を維持しやすい</li>
+          <li><strong>知覚価値の変化</strong>：「値下げ」よりも「お得感・ボーナス量」の演出で購買意欲が高まる心理効果</li>
+          <li><strong>価格感度の非対称性</strong>：値下げは一時的な喜びを与えるが、元の価格に戻す際に反発を受けやすい（一方、内容量の増減は戻しやすい）</li>
+        </ul>
+
+        <h4>競合の反応の視点</h4>
+        <ul>
+          <li><strong>価格競争の回避</strong>：明示的な値下げは競合の対抗値下げを誘発するが、内容量変更では直接的な価格競争を回避しやすい</li>
+          <li><strong>競合のモニタリングの難しさ</strong>：内容量変更は見えにくいため、競合が気づきにくい・対応しにくい</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- テーマ5 -->
+    <div id="theme-5" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ5｜マーケティング基礎・戦略フレームワーク</div>
+      <div class="theory-section">
+        <h3>5-1　マーケティングの定義</h3>
+        <p>AMA（2017年）定義：「マーケティングとは、顧客・クライアント・パートナー・社会全体にとって価値のある提供物を創造・伝達・提供・交換するための活動、一連の制度、およびプロセスである」</p>
+        <div class="keyword-box"><strong>市場志向（マーケット・オリエンテーション）</strong>：顧客ニーズを起点に組織全体で価値創造を行う思想。製品志向（良いものを作れば売れる）・販売志向（売り込めば売れる）と対比される。</div>
+      </div>
+      <div class="theory-section">
+        <h3>5-2　マーケティング近視眼（Marketing Myopia）</h3>
+        <p>セオドア・レビット（1960年）が提唱。企業が「製品・技術」に近視眼的に焦点を当て、顧客が本当に求める「便益（ベネフィット）」を見失う誤り。</p>
+        <div class="example-box">例：鉄道会社が「鉄道事業」と定義→自動車・航空の台頭で衰退。「輸送事業」と定義すれば多様な手段で顧客の移動ニーズに応えられた。</div>
+        <p><strong>事業定義の3軸</strong>（エーベルのモデル）：Who（誰に）・What（何の便益を）・How（どの技術で）</p>
+      </div>
+      <div class="theory-section">
+        <h3>5-3　SWOT分析と戦略オプション</h3>
+        <div class="table-wrap"><table>
+          <tr><th></th><th>機会（O）</th><th>脅威（T）</th></tr>
+          <tr><td><strong>強み（S）</strong></td><td>SO：強みで機会を活かす</td><td>ST：強みで脅威を回避</td></tr>
+          <tr><td><strong>弱み（W）</strong></td><td>WO：弱みを補い機会を活かす</td><td>WT：弱み・脅威を最小化</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>5-4　マーケティング計画とプロセス</h3>
+        <p>①状況分析（3C・SWOT）→ ②STP（セグメント・ターゲット・ポジショニング）→ ③マーケティングミックス設計（4P）→ ④実施 → ⑤評価・フィードバック</p>
+        <div class="caution-box"><strong>内的一貫性と外的一貫性</strong>：4Pの要素間の整合性（内的）と、ターゲット顧客ニーズ・競合との整合性（外的）の両立が必要。</div>
+      </div>
+    </div>
+
+    <!-- テーマ6 -->
+    <div id="theme-6" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ6｜マーケティングリサーチ</div>
+      <div class="theory-section">
+        <h3>6-1　リサーチの目的と手順</h3>
+        <p>問題の明確化→リサーチ設計→データ収集→分析→報告、という流れ。意思決定の不確実性を減らすことが目的。</p>
+        <div class="table-wrap"><table>
+          <tr><th>分類</th><th>内容</th><th>例</th></tr>
+          <tr><td><strong>探索的リサーチ</strong></td><td>問題の発見・仮説生成</td><td>FGI・文献調査</td></tr>
+          <tr><td><strong>記述的リサーチ</strong></td><td>市場の実態を把握</td><td>アンケート・観察</td></tr>
+          <tr><td><strong>因果的リサーチ</strong></td><td>原因と結果の関係を検証</td><td>実験・A/Bテスト</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>6-2　1次データ vs 2次データ</h3>
+        <div class="table-wrap"><table>
+          <tr><th></th><th>1次データ（Primary）</th><th>2次データ（Secondary）</th></tr>
+          <tr><td>定義</td><td>今回のリサーチのために新たに収集</td><td>既存の資料・統計を活用</td></tr>
+          <tr><td>メリット</td><td>目的に合致、最新性</td><td>コスト低・時間短縮</td></tr>
+          <tr><td>デメリット</td><td>コスト高・時間かかる</td><td>目的に合わない場合あり</td></tr>
+          <tr><td>手法</td><td>アンケート・インタビュー・観察</td><td>官公庁統計・業界レポート</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>6-3　定量調査 vs 定性調査</h3>
+        <div class="keyword-box">
+          <strong>定量調査</strong>：数値で測定・統計処理。アンケート（n=大）。「何が・どのくらい」を把握。<br>
+          <strong>定性調査</strong>：言葉・行動・文脈で理解。FGI・デプスインタビュー・エスノグラフィー（n=小）。「なぜ・どのように」を把握。
+        </div>
+      </div>
+    </div>
+
+    <!-- テーマ7 -->
+    <div id="theme-7" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ7｜ブランド戦略</div>
+      <div class="theory-section">
+        <h3>7-1　ブランドとは・ブランド・エクイティ</h3>
+        <p><strong>ブランド</strong>：ある売り手の製品・サービスを識別し、競合と区別するための名前・ロゴ・シンボルなどの総体。</p>
+        <p><strong>ブランド・エクイティ（Brand Equity）</strong>：ブランドが持つ資産価値。ブランド名があることで製品に付加される価値の差分。ケラー（CBBE：顧客ベースのブランド・エクイティ）とアーカー（Aaker）が代表的モデル。</p>
+        <div class="keyword-box">
+          <strong>アーカーの4資産</strong>：①ブランド認知　②知覚品質　③ブランド連想　④ブランド・ロイヤルティ
+        </div>
+      </div>
+      <div class="theory-section">
+        <h3>7-2　ブランド認知と連想</h3>
+        <div class="table-wrap"><table>
+          <tr><th>概念</th><th>内容</th></tr>
+          <tr><td><strong>ブランド再認（Recognition）</strong></td><td>提示されたとき「見たことがある」と思い出せる（aided recall）</td></tr>
+          <tr><td><strong>ブランド想起（Recall）</strong></td><td>カテゴリーから自発的にブランドが浮かぶ（unaided recall）</td></tr>
+          <tr><td><strong>Top of Mind</strong></td><td>最初に想起されるブランド（最も強力な位置）</td></tr>
+        </table></div>
+        <p><strong>ブランド連想（Brand Association）</strong>：ブランドと結びつく属性・人物・感情・イメージのネットワーク。強く・好ましく・ユニークな連想が理想。</p>
+      </div>
+      <div class="theory-section">
+        <h3>7-3　ブランド拡張と戦略オプション</h3>
+        <div class="table-wrap"><table>
+          <tr><th>戦略</th><th>内容</th><th>リスク</th></tr>
+          <tr><td><strong>ライン拡張</strong></td><td>既存カテゴリーで新バリエーション投入</td><td>既存製品のカニバリ</td></tr>
+          <tr><td><strong>ブランド拡張</strong></td><td>既存ブランドを新カテゴリーに展開</td><td>ブランド希薄化・連想の混乱</td></tr>
+          <tr><td><strong>新ブランド</strong></td><td>新カテゴリーに全く新しいブランド</td><td>投資コスト大</td></tr>
+          <tr><td><strong>マルチブランド</strong></td><td>同カテゴリーに複数ブランドを展開</td><td>資源の分散</td></tr>
+        </table></div>
+        <div class="caution-box"><strong>ブランド拡張の失敗例</strong>：コア・ブランドのイメージと乖離した拡張はブランド希薄化（Brand Dilution）を招く。ハーレーダビッドソンが香水を出したような例。</div>
+      </div>
+    </div>
+
+    <!-- テーマ8 -->
+    <div id="theme-8" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ8｜流通・チャネル戦略</div>
+      <div class="theory-section">
+        <h3>8-1　流通チャネルの機能</h3>
+        <p>メーカーと最終消費者の間に中間業者（卸・小売）が存在する理由：効率性の向上（取引数の削減）・品揃えの形成・輸送・保管・情報提供・リスク負担。</p>
+        <div class="example-box">例：メーカーが消費者5万人に直接販売→5万回の取引。卸1社を挟めば取引が劇的に減少（「取引数最小化の原理」）。</div>
+      </div>
+      <div class="theory-section">
+        <h3>8-2　チャネルの長さと幅の決定</h3>
+        <div class="table-wrap"><table>
+          <tr><th>チャネルの長さ</th><th>概要</th><th>適合製品</th></tr>
+          <tr><td>直接流通（ゼロ段階）</td><td>メーカー→消費者</td><td>高額・カスタム品・BtoB</td></tr>
+          <tr><td>1段階チャネル</td><td>メーカー→小売→消費者</td><td>日用品・衣料</td></tr>
+          <tr><td>2段階チャネル</td><td>メーカー→卸→小売→消費者</td><td>食品・雑貨</td></tr>
+        </table></div>
+        <div class="table-wrap"><table>
+          <tr><th>チャネルの幅（カバレッジ）</th><th>内容</th></tr>
+          <tr><td><strong>集中的（開放的）流通</strong></td><td>できるだけ多くの店舗で販売。低関与・最寄品向け</td></tr>
+          <tr><td><strong>選択的流通</strong></td><td>一定基準を満たす店舗を選定。電化製品・衣料向け</td></tr>
+          <tr><td><strong>排他的（専属的）流通</strong></td><td>特定地域に1店のみ。高級品・ブランド品向け</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>8-3　オムニチャネルと製販連携</h3>
+        <p><strong>オムニチャネル</strong>：実店舗・EC・アプリ・SNS等あらゆる接点を統合し、シームレスな顧客体験を提供する戦略。</p>
+        <p><strong>製販連携（QRシステム）</strong>：POSデータを活用し、販売情報をリアルタイムで共有することで在庫削減・欠品防止・需要予測精度を向上させる仕組み。</p>
+      </div>
+    </div>
+
+    <!-- テーマ9 -->
+    <div id="theme-9" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ9｜プロモーション・コミュニケーション戦略</div>
+      <div class="theory-section">
+        <h3>9-1　IMC（統合型マーケティングコミュニケーション）</h3>
+        <p>広告・PR・人的販売・SP・DM・デジタル等、すべてのコミュニケーション手段を戦略的に統合し、一貫したメッセージを消費者に伝える考え方。</p>
+        <div class="keyword-box"><strong>IMCが重要な理由</strong>：①メディアの断片化（消費者の接触媒体が多様化）②メッセージの一貫性確保→ブランド認知強化③コスト効率の向上</div>
+      </div>
+      <div class="theory-section">
+        <h3>9-2　プロモーション・ミックスの要素</h3>
+        <div class="table-wrap"><table>
+          <tr><th>手段</th><th>特徴</th><th>用途</th></tr>
+          <tr><td><strong>広告（Advertising）</strong></td><td>有料・大量到達・一方向</td><td>認知拡大・イメージ形成</td></tr>
+          <tr><td><strong>PR（Public Relations）</strong></td><td>無料（編集）・信頼性高い</td><td>第三者評価の獲得</td></tr>
+          <tr><td><strong>SP（Sales Promotion）</strong></td><td>短期的・購買刺激</td><td>試用促進・在庫処分</td></tr>
+          <tr><td><strong>人的販売</strong></td><td>双方向・個別対応</td><td>高額品・BtoB</td></tr>
+          <tr><td><strong>DM・デジタル</strong></td><td>個別ターゲティング可能</td><td>既存顧客リテンション</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>9-3　プッシュ戦略 vs プル戦略</h3>
+        <div class="keyword-box">
+          <strong>プッシュ戦略</strong>：メーカー→卸→小売への働きかけ（人的販売・SP）でチャネルを通じて製品を押し込む。B2B・新製品・流通力が弱い時に有効。<br><br>
+          <strong>プル戦略</strong>：消費者への広告でブランド需要を喚起し、消費者が小売に引き寄せる力を作る。確立されたブランドで有効。
+        </div>
+        <h4>消費者の反応プロセス（AIDMA）</h4>
+        <p>Attention（注意）→ Interest（関心）→ Desire（欲求）→ Memory（記憶）→ Action（行動）。各段階に応じてコミュニケーション目標と手段が変わる。</p>
+      </div>
+    </div>
+
+    <!-- テーマ10 -->
+    <div id="theme-10" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ10｜競争戦略</div>
+      <div class="theory-section">
+        <h3>10-1　ポーターの5フォース分析</h3>
+        <p>業界の収益性・競争強度を規定する5つの力（マイケル・ポーター）：</p>
+        <div class="table-wrap"><table>
+          <tr><th>フォース</th><th>内容</th><th>業界収益への影響</th></tr>
+          <tr><td>①<strong>既存競合間の敵対関係</strong></td><td>競合数・製品差別化・撤退障壁</td><td>激しいほど収益↓</td></tr>
+          <tr><td>②<strong>新規参入の脅威</strong></td><td>参入障壁（規模の経済・ブランド・規制）</td><td>高いほど脅威↑・収益↓</td></tr>
+          <tr><td>③<strong>代替品の脅威</strong></td><td>他カテゴリーの製品が代替</td><td>高いほど収益↓</td></tr>
+          <tr><td>④<strong>買い手の交渉力</strong></td><td>顧客の集中度・スイッチングコスト</td><td>強いほど収益↓</td></tr>
+          <tr><td>⑤<strong>売り手（供給者）の交渉力</strong></td><td>原材料供給者の集中度</td><td>強いほど収益↓</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>10-2　競争優位の源泉（ポーターの基本戦略）</h3>
+        <div class="table-wrap"><table>
+          <tr><th>戦略</th><th>内容</th><th>リスク</th></tr>
+          <tr><td><strong>コスト・リーダーシップ</strong></td><td>業界最低コストで最安値を実現</td><td>模倣・技術変化でコスト優位喪失</td></tr>
+          <tr><td><strong>差別化</strong></td><td>独自性でプレミアム価格を正当化</td><td>差別化の陳腐化・コスト増</td></tr>
+          <tr><td><strong>集中（ニッチ）</strong></td><td>特定セグメントに特化</td><td>ニッチ市場の縮小・大手参入</td></tr>
+        </table></div>
+        <div class="caution-box"><strong>スタック・イン・ザ・ミドル</strong>：コスト優位でも差別化でも中途半端な企業は競争力を持てない（ポーター）</div>
+      </div>
+      <div class="theory-section">
+        <h3>10-3　競争地位別戦略（コトラー）</h3>
+        <div class="table-wrap"><table>
+          <tr><th>地位</th><th>特徴</th><th>戦略</th></tr>
+          <tr><td><strong>リーダー</strong></td><td>市場シェア最大</td><td>市場拡大・全方位防衛</td></tr>
+          <tr><td><strong>チャレンジャー</strong></td><td>2〜3位、リーダーを追う</td><td>差別化攻撃・リーダーの弱点を突く</td></tr>
+          <tr><td><strong>フォロワー</strong></td><td>低コストで模倣</td><td>リーダー模倣・コスト削減</td></tr>
+          <tr><td><strong>ニッチャー</strong></td><td>特定市場に特化</td><td>大手が参入しない隙間市場で高収益</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- テーマ11 -->
+    <div id="theme-11" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ11｜事業戦略・ポートフォリオ管理</div>
+      <div class="theory-section">
+        <h3>11-1　アンゾフの成長マトリックス</h3>
+        <div class="table-wrap"><table>
+          <tr><th></th><th>既存製品</th><th>新製品</th></tr>
+          <tr><td><strong>既存市場</strong></td><td>市場浸透（現状深耕）</td><td>製品開発（新製品投入）</td></tr>
+          <tr><td><strong>新市場</strong></td><td>市場開拓（新顧客獲得）</td><td>多角化（最もリスク大）</td></tr>
+        </table></div>
+        <div class="keyword-box"><strong>試験ポイント</strong>：最もリスクが高いのは「多角化」。既存の製品も市場も知らないため。最もリスクが低いのは「市場浸透」。</div>
+      </div>
+      <div class="theory-section">
+        <h3>11-2　BCGポートフォリオ（PPM）</h3>
+        <div class="table-wrap"><table>
+          <tr><th>象限</th><th>市場成長率</th><th>相対シェア</th><th>特徴・戦略</th></tr>
+          <tr><td>⭐<strong>花形（Star）</strong></td><td>高</td><td>高</td><td>投資継続→将来の金のなる木に</td></tr>
+          <tr><td>🐄<strong>金のなる木（Cash Cow）</strong></td><td>低</td><td>高</td><td>投資少・収益大→他事業に資金供給</td></tr>
+          <tr><td>❓<strong>問題児（Question Mark）</strong></td><td>高</td><td>低</td><td>集中投資か撤退かを判断</td></tr>
+          <tr><td>🐕<strong>負け犬（Dog）</strong></td><td>低</td><td>低</td><td>原則撤退・資源解放</td></tr>
+        </table></div>
+        <div class="caution-box"><strong>PPMの限界</strong>：相対シェアと市場成長率のみで評価するため、シナジー・技術力・競合の強さを無視する。機械的な撤退判断に使うのは危険。</div>
+      </div>
+    </div>
+
+    <!-- テーマ12 -->
+    <div id="theme-12" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ12｜関係性マーケティング・CRM</div>
+      <div class="theory-section">
+        <h3>12-1　取引型 vs 関係性型マーケティング</h3>
+        <div class="table-wrap"><table>
+          <tr><th></th><th>取引型（Transaction）</th><th>関係性型（Relationship）</th></tr>
+          <tr><td>焦点</td><td>単発の売買</td><td>長期的な関係の構築</td></tr>
+          <tr><td>指標</td><td>売上・シェア</td><td>顧客生涯価値・リテンション率</td></tr>
+          <tr><td>顧客観</td><td>匿名の大衆</td><td>個別の重要パートナー</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>12-2　顧客生涯価値（CLV / LTV）</h3>
+        <div class="keyword-box">
+          <strong>CLV（Customer Lifetime Value）</strong>：ある顧客が取引を続ける期間全体で企業にもたらす総利益の現在価値。<br><br>
+          CLV = （年間購買額 × 粗利率 × 継続年数）− 顧客獲得コスト<br><br>
+          <strong>活用</strong>：CLVが高い顧客セグメントに優先的に投資。顧客獲得コスト（CAC）がCLVを下回ることが必須条件。
+        </div>
+        <p><strong>スイッチングコスト</strong>：他社に乗り換える際に発生する金銭的・心理的・時間的コスト。高いほど顧客ロイヤルティが維持される。</p>
+      </div>
+      <div class="theory-section">
+        <h3>12-3　CRMとロイヤルティプログラム</h3>
+        <p><strong>CRM（Customer Relationship Management）</strong>：顧客データを一元管理し、個別ニーズに応じたマーケティングを実現する仕組み。</p>
+        <div class="example-box">
+          RFM分析：Recency（最終購買日）・Frequency（購買頻度）・Monetary（購買金額）で顧客を分類し、優良顧客を特定して優先対応する。
+        </div>
+        <p><strong>ロイヤルティプログラム</strong>：ポイントカード・会員優待でリピート購買を促進。離反防止とスイッチングコスト強化が目的。</p>
+      </div>
+    </div>
+
+    <!-- テーマ13 -->
+    <div id="theme-13" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ13｜サービスマーケティング</div>
+      <div class="theory-section">
+        <h3>13-1　サービスの4特性（IHIP）</h3>
+        <div class="table-wrap"><table>
+          <tr><th>特性</th><th>内容</th><th>マーケティング対応</th></tr>
+          <tr><td><strong>無形性（Intangibility）</strong></td><td>事前に確認できない</td><td>有形の手がかり提供・口コミ活用</td></tr>
+          <tr><td><strong>不可分性（Inseparability）</strong></td><td>生産と消費が同時発生</td><td>従業員教育・プロセス管理</td></tr>
+          <tr><td><strong>変動性（Variability）</strong></td><td>品質が均一でない</td><td>標準化・研修・品質管理</td></tr>
+          <tr><td><strong>消滅性（Perishability）</strong></td><td>在庫できない</td><td>需要調整（価格戦略）・予約管理</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>13-2　サービス品質（SERVQUAL）</h3>
+        <p>パラシュラマンらが提唱。期待と知覚の差（ギャップ）でサービス品質を測定する。</p>
+        <div class="keyword-box">
+          <strong>5次元</strong>：①有形性（Tangibles）施設・外観②信頼性（Reliability）約束通りの提供③応答性（Responsiveness）迅速な対応④確信性（Assurance）知識・礼儀・信頼⑤共感性（Empathy）個別注意・理解
+        </div>
+        <p><strong>サービス・マーケティングの7P</strong>：4P（製品・価格・流通・プロモーション）＋ People（人）・Process（プロセス）・Physical Evidence（物的証拠）</p>
+      </div>
+    </div>
+
+    <!-- テーマ14 -->
+    <div id="theme-14" class="card" style="display:none;">
+      <div class="card-title">📌 テーマ14｜デジタル・グローバル・CSR</div>
+      <div class="theory-section">
+        <h3>14-1　デジタルマーケティング</h3>
+        <p>従来の4Pを補完・変革するデジタル時代の特徴：</p>
+        <div class="table-wrap"><table>
+          <tr><th>特徴</th><th>内容</th></tr>
+          <tr><td>双方向性</td><td>消費者が情報発信者にもなる（UGC・口コミ）</td></tr>
+          <tr><td>パーソナライズ</td><td>個人データで個別最適化されたコミュニケーション</td></tr>
+          <tr><td>測定可能性</td><td>CTR・CVR・ROASなどKPIでリアルタイム計測</td></tr>
+          <tr><td>ロングテール</td><td>ニッチ商品もオンラインで採算が取れる</td></tr>
+        </table></div>
+        <div class="example-box">コンテンツマーケティング：有益なコンテンツを継続提供して顧客を引きつける（プル型）。SEO・SNS・メルマガ等。O2O（Online to Offline）：オンラインで関心を喚起しオフラインの購買行動に誘導する。</div>
+      </div>
+      <div class="theory-section">
+        <h3>14-2　グローバルマーケティング</h3>
+        <div class="table-wrap"><table>
+          <tr><th></th><th>標準化戦略</th><th>現地適応化（ローカライゼーション）</th></tr>
+          <tr><td>内容</td><td>世界共通の製品・コミュニケーション</td><td>国・地域ごとにカスタマイズ</td></tr>
+          <tr><td>メリット</td><td>コスト削減・ブランド一貫性</td><td>現地ニーズへの適合・受容性</td></tr>
+          <tr><td>適合条件</td><td>ニーズが均質・グローバルブランド</td><td>文化差・法規制・嗜好の差が大</td></tr>
+        </table></div>
+      </div>
+      <div class="theory-section">
+        <h3>14-3　CSR・社会的責任マーケティング</h3>
+        <p><strong>CSR（Corporate Social Responsibility）</strong>：企業が利益追求だけでなく、社会・環境・ステークホルダーへの責任を果たす経営姿勢。</p>
+        <p><strong>社会的責任マーケティング</strong>：消費者の個人的利益・社会全体の利益・企業の長期利益を同時に考慮したマーケティング（コトラー）。SDGs・ESGとの連動が重要。</p>
+        <div class="keyword-box"><strong>CSV（Creating Shared Value）</strong>：企業が社会課題の解決を事業機会として捉え、経済的価値と社会的価値を同時創造するポーター&クラマーの概念。CSRの発展形。</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 問題演習 ===== -->
+<div id="quiz" class="page">
+  <div class="container">
+    <div class="q-filter">
+      <button class="active" onclick="filterQ('all', this)">すべて</button>
+      <button onclick="filterQ('1', this)">①STP</button>
+      <button onclick="filterQ('2', this)">②消費者行動</button>
+      <button onclick="filterQ('3', this)">③製品</button>
+      <button onclick="filterQ('4', this)">④価格</button>
+      <button onclick="filterQ('5', this)">⑤基礎</button>
+      <button onclick="filterQ('6', this)">⑥リサーチ</button>
+      <button onclick="filterQ('7', this)">⑦ブランド</button>
+      <button onclick="filterQ('8', this)">⑧流通</button>
+      <button onclick="filterQ('9', this)">⑨プロモ</button>
+      <button onclick="filterQ('10', this)">⑩競争</button>
+      <button onclick="filterQ('11', this)">⑪事業戦略</button>
+      <button onclick="filterQ('12', this)">⑫CRM</button>
+      <button onclick="filterQ('13', this)">⑬サービス</button>
+      <button onclick="filterQ('14', this)">⑭デジタル</button>
+      <button onclick="filterQ('ng', this)">要復習のみ</button>
+    </div>
+
+    <div id="quiz-list">
+      <!-- 問題カードはJSで生成 -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== フラッシュカード ===== -->
+<div id="flash" class="page">
+  <div class="container">
+    <div class="card">
+      <div class="card-title">🃏 キーワード フラッシュカード</div>
+      <p style="font-size:13px;color:var(--text-sub);margin-bottom:16px;">カードをクリックして裏面（定義）を確認。合計 <span id="fc-count"></span> 枚</p>
+      <div class="flashcard-container">
+        <div class="fc-progress" id="fc-progress">1 / 20</div>
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-hint" id="fc-hint"></div>
+          <div class="fc-back" id="fc-back"></div>
+          <div class="tap-hint">タップして裏返す</div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn-prev" onclick="prevCard()">◀ 前へ</button>
+          <button class="btn-ok" onclick="fcJudge(true)">✓ わかった</button>
+          <button class="btn-ng" onclick="fcJudge(false)">✗ 要復習</button>
+          <button class="btn-next" onclick="nextCard()">次へ ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 試験傾向 ===== -->
+<div id="trend" class="page">
+  <div class="container">
+    <div class="card">
+      <div class="card-title">📊 昨年度試験の傾向分析</div>
+      <div class="trend-grid">
+        <div class="trend-item" style="background:var(--light-blue);border-color:#b3c8e8;">
+          <h4>📝 出題形式</h4>
+          <p>論述記述式。特定のキーワードを使って概念を説明・論述する形式。定義→論述→具体例の流れが求められる。</p>
+        </div>
+        <div class="trend-item" style="background:#fce8e0;border-color:#f0b8a0;">
+          <h4>⚠️ 難易度の特徴</h4>
+          <p>基礎知識があるだけでは不十分。「需要と供給の視点で」「多面的に」など複数の視点から論述する力が必要。</p>
+        </div>
+        <div class="trend-item" style="background:var(--light-green);border-color:#9fd4b8;">
+          <h4>📌 頻出テーマ</h4>
+          <p>①セグメンテーション（毎年出題の可能性大）②コモディティ化 ③消費者の知覚・認知 ④価格戦略（計算＋論述）</p>
+        </div>
+        <div class="trend-item" style="background:#fdf4e0;border-color:#e8cc80;">
+          <h4>💡 攻略のコツ</h4>
+          <p>指定キーワードを必ず使う。「～を使って説明せよ」の問いはキーワードを太字で意識して使う論述が高得点の鍵。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 昨年度出題一覧</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>問番</th><th>テーマ</th><th>出題内容</th><th>使用すべきキーワード</th></tr>
+          <tr><td>11</td><td>戦略</td><td>3Cは何の落語か・マーケティングミックスの必要性</td><td>マーケティングミックス・売上・差別化</td></tr>
+          <tr><td>12</td><td>戦略</td><td>セグメント変数の具体例を2個</td><td>デモ・ジオ・サイコ・行動変数</td></tr>
+          <tr><td>13</td><td>戦略</td><td>最適なセグメント細分化の条件</td><td>マーケへの反応・コスト・規模・売上</td></tr>
+          <tr><td>14</td><td>戦略</td><td>リキッド消費の例、今後の方向性とセグメント細分化</td><td>リキッド消費・所有→利用・細分化</td></tr>
+          <tr><td>23</td><td>消費者行動</td><td>選択的歪曲の説明</td><td>選択的歪曲・信念・知覚</td></tr>
+          <tr><td>24</td><td>消費者行動</td><td>認知的不協和の説明</td><td>認知的不協和・購買後・不快感</td></tr>
+          <tr><td>31</td><td>製品</td><td>商品の属性5つ</td><td>コア便益・基本・期待・拡張・潜在</td></tr>
+          <tr><td>32</td><td>製品</td><td>コモディティ化する要因</td><td>需要・供給・模倣・価格競争</td></tr>
+          <tr><td>33</td><td>製品</td><td>コモディティ化すると市場はどうなるか</td><td>価格競争・利益率・寡占化</td></tr>
+          <tr><td>34</td><td>製品</td><td>コモディティ化脱却を多面的に</td><td>革新・ブランド・サービス・ニッチ</td></tr>
+          <tr><td>41</td><td>価格</td><td>損益分岐点販売量の計算</td><td>固定費・変動費・限界利益</td></tr>
+          <tr><td>42</td><td>価格</td><td>カニバリゼーションの説明</td><td>交差弾力性・価格・需要</td></tr>
+          <tr><td>43</td><td>価格</td><td>規模の経済と経験曲線効果の説明・共通点・違い</td><td>規模・累積・コスト・学習効果</td></tr>
+          <tr><td>44</td><td>価格</td><td>ポテチ実質値下げの理由</td><td>消費者行動・競合の反応</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 今年度の出題予測（重点対策）</div>
+      <div class="example-box">
+        <strong>ほぼ確実に出る：</strong>セグメンテーション関連（毎年出題傾向）、コモディティ化、認知的不協和<br><br>
+        <strong>追加で学習すべき：</strong>ポジショニング（知覚マップ）、ブランド・エクイティ、価格戦略（スキミング vs ペネトレーション）、PLC、5フォース、PPM<br><br>
+        <strong>計算問題対策：</strong>損益分岐点・交差弾力性は数値問題として出る可能性大
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📚 推薦図書カバーマップ</div>
+      <p style="font-size:13px;color:var(--text-sub);margin-bottom:16px;">3冊の推薦図書と学習アプリのテーマの対応関係。網羅性の確認に使用してください。</p>
+      <div class="table-wrap"><table>
+        <tr><th>アプリテーマ</th><th>コトラー&ケラー&チェルネフ<br>マーケティング・マネジメント</th><th>ゼミナール<br>マーケティング入門</th><th>有斐閣<br>マーケティング</th></tr>
+        <tr><td>①STP戦略</td><td>第6章・第7章</td><td>第7章・第1章</td><td>第12章</td></tr>
+        <tr><td>②消費者行動</td><td>第3章</td><td>第7章</td><td>第3〜9章（第2部全体）</td></tr>
+        <tr><td>③製品戦略</td><td>第8章・第18章</td><td>第2章・第11章</td><td>第13章・第14章</td></tr>
+        <tr><td>④価格戦略</td><td>第11章</td><td>第2章・第5章</td><td>第17章</td></tr>
+        <tr><td>⑤マーケ基礎</td><td>第1章・第2章</td><td>第1章・第6章</td><td>第1章・第2章</td></tr>
+        <tr><td>⑥リサーチ</td><td>第5章</td><td>（参考）</td><td>第8章・第9章</td></tr>
+        <tr><td>⑦ブランド戦略</td><td>第10章</td><td>第14章</td><td>第16章</td></tr>
+        <tr><td>⑧流通・チャネル</td><td>第15章・第16章</td><td>第3章・第12章</td><td>第11章・第19章</td></tr>
+        <tr><td>⑨プロモーション</td><td>第12章・第13章・第14章</td><td>第3章</td><td>第18章・第19章</td></tr>
+        <tr><td>⑩競争戦略</td><td>第17章</td><td>第8章・第10章</td><td>第10章</td></tr>
+        <tr><td>⑪事業戦略</td><td>第2章・第17章</td><td>第5章・第6章</td><td>第2章</td></tr>
+        <tr><td>⑫CRM・関係性</td><td>第19章</td><td>第9章・第13章</td><td>第21章・第22章</td></tr>
+        <tr><td>⑬サービス</td><td>第9章</td><td>（参考）</td><td>第23章</td></tr>
+        <tr><td>⑭デジタル・CSR</td><td>第13章・第20章・第21章</td><td>（参考）</td><td>第24章・第25章</td></tr>
+      </table></div>
+      <div class="caution-box" style="margin-top:12px;">
+        <strong>優先度：</strong>コトラー&ケラー&チェルネフが最重要（試験との対応度が最も高い）。ゼミナールは競争・組織・関係性の深掘りに有効。有斐閣は消費者行動の理論が詳しい。
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== データ =====
+
+const QUESTIONS = [
+  // テーマ1
+  {
+    id: 'q11a', theme: '1', year: '昨年',
+    num: '問11-①', text: '3C分析とは何の分析か。その目的を説明せよ。',
+    keywords: ['Customer', 'Competitor', 'Company', '状況分析'],
+    hint: '3Cの各要素の内容と、なぜこの3つを分析するのかを述べる',
+    answer: `3C分析とは、Customer（顧客）・Competitor（競合）・Company（自社）の3要素を分析する「状況分析（Situational Analysis）」のフレームワークである。\n\n顧客の視点ではニーズ・市場規模・購買行動を把握し、競合の視点では他社戦略・強み・弱みを把握し、自社の視点ではコア・コンピタンス・資源・能力を把握する。これら3つの交点に自社の競争優位（KSF）を発見することが目的である。`
+  },
+  {
+    id: 'q11b', theme: '1', year: '昨年',
+    num: '問11-②', text: 'マーケティングミックスが必要な理由を、「マーケティングミックス」「売上」「差別化」の言葉を使って説明せよ。',
+    keywords: ['マーケティングミックス', '売上', '差別化'],
+    hint: '4Pの説明→なぜ統合的に使うのか→差別化と売上への影響',
+    answer: `マーケティングミックスとは、製品（Product）・価格（Price）・流通（Place）・プロモーション（Promotion）の4要素を統合的に組み合わせる戦略的手法である。\n\n顧客ニーズを満たし競合と差別化するためには、どれか一つの要素だけを変えるのでは不十分で、4つの要素が整合性をもって機能する必要がある。整合性のとれたマーケティングミックスが実現することで、ターゲット顧客に対して一貫した価値提案が可能となり、競合との差別化が実現する。その結果として顧客の購買行動が促進され、売上の最大化につながるため、マーケティングミックスは不可欠な戦略ツールである。`
+  },
+  {
+    id: 'q12', theme: '1', year: '昨年',
+    num: '問12', text: 'セグメンテーション変数（デモグラフィック・ジオグラフィック・サイコグラフィック・行動変数）の具体例を2個挙げよ。',
+    keywords: ['デモグラフィック', 'サイコグラフィック', '具体例'],
+    hint: '4つの変数から2種類を選び、それぞれ実際のマーケティング場面での具体例を書く',
+    answer: `【デモグラフィック変数の例】年齢・性別・所得を基準に細分化する手法。例：「年収700万円以上の50代男性」をターゲットに高級外車を販売する。\n\n【サイコグラフィック変数の例】ライフスタイル・価値観を基準に細分化する手法。例：「環境意識が高くミニマルな生活を好む30代」をターゲットにオーガニック食品・エシカル消費ブランドをマーケティングする。`
+  },
+  {
+    id: 'q13', theme: '1', year: '昨年',
+    num: '問13', text: '最適なセグメント細分化の条件を、「マーケティングへの反応」「コスト」「セグメント規模」「売上」という言葉を用いて説明せよ。',
+    keywords: ['マーケティングへの反応', 'コスト', 'セグメント規模', '売上'],
+    hint: '有効なセグメントの5条件（差別化可能性・アクセス可能性・規模・収益性・実行可能性）を指定キーワードと絡めて論述',
+    answer: `有効なセグメントが成立するためには以下の条件が必要である。\n\n①【差別化可能性】セグメント間で「マーケティングへの反応」が異なること。同じマーケティング施策に対して異なる反応を示さないセグメントは分割する意味がない。\n\n②【規模・収益性】「セグメント規模」が十分に大きく、マーケティング活動に見合う「売上」・利益を生み出せること。規模が小さすぎると投資回収ができない。\n\n③【アクセス可能性・実行可能性】そのセグメントにアプローチするための「コスト」が合理的な範囲内であること。高いコストを要するセグメントは経営上実行困難となる。\n\nこれらの条件を満たすセグメントのみが、実際のマーケティング戦略の対象となりうる。`
+  },
+  {
+    id: 'q14', theme: '1', year: '昨年',
+    num: '問14', text: 'リキッド消費の例を1つ挙げ、今後の方向性とセグメント細分化の程度について論述せよ。',
+    keywords: ['リキッド消費', '所有', '利用', '細分化'],
+    hint: 'リキッド消費の定義→具体例→今後の方向性（所有→利用）→細分化への影響',
+    answer: `リキッド消費とは、消費者が製品を所有・固定するのではなく、流動的・一時的に利用する消費スタイルである。\n\n【例】音楽CDを購入する（固体的消費）のではなく、Spotifyで楽曲をストリーミングで利用する行動がリキッド消費の典型例である。\n\n【今後の方向性】所有から利用（アクセス経済）へのシフトが加速し、サブスクリプション型ビジネスが拡大する。消費者は特定の製品に縛られず、必要なときだけ必要なものを利用する行動が増える。\n\n【セグメント細分化の程度】リキッド消費ではライフスタイルや利用状況が多様化・個別化するため、従来の年齢・性別などデモグラフィック変数では不十分になる。行動変数やサイコグラフィック変数を活用した細分化が有効となり、最終的には個人単位（セグメント・オブ・ワン）に向かう方向性がある。`
+  },
+
+  // テーマ2
+  {
+    id: 'q23', theme: '2', year: '昨年',
+    num: '問23', text: '選択的歪曲とは何か。定義と事例を含めて説明せよ。',
+    keywords: ['選択的歪曲', '信念', '知覚', '解釈'],
+    hint: '定義（既存の信念に合うよう情報を変形）→消費者行動における事例',
+    answer: `選択的歪曲（Selective Distortion）とは、消費者が受け取った情報を、自分の既存の信念・態度・期待に沿うよう解釈・変形する知覚的メカニズムである。同じ情報であっても、受け手の先入観や価値観によって異なる意味に解釈される。\n\n【事例】自分が好きなブランドXの批判的なレビューを見た消費者が、「これは誇張されている」「ライバルの工作だ」と解釈し、ブランドXへの好意的態度を維持する行動が典型例である。\n\nマーケティングへの示唆：消費者は情報を中立的に処理するのではなく歪曲するため、既存顧客の態度変容（ブランドスイッチ）は難しい。新規顧客獲得には既存の信念との整合性を意識したメッセージ設計が必要である。`
+  },
+  {
+    id: 'q24', theme: '2', year: '昨年',
+    num: '問24', text: '認知的不協和とは何か。マーケティングの観点から説明せよ。',
+    keywords: ['認知的不協和', '矛盾', '購買後', '不快感'],
+    hint: 'フェスティンガーの定義→購買後不協和→マーケティング対策',
+    answer: `認知的不協和（Cognitive Dissonance）とは、心理学者フェスティンガー（1957年）が提唱した概念で、互いに矛盾する2つ以上の認知（信念・態度・行動）が同時に存在するとき生じる心理的不快感・緊張状態である。\n\n購買場面では「購買後不協和」として現れる。例えば高額なゴルフクラブを購入した後、「本当に必要だったか」「もっと安い製品でよかったのでは」という不安・後悔が生じる状態がこれにあたる。\n\n【マーケティングへの応用】\n・購入前：十分な製品情報・比較情報の提供で不協和を予防する\n・購入後：お礼メール・保証・アフターサービスで不安を解消し、「正しい選択をした」という確信を強化する\n・関与度が高く高額な製品ほど不協和が強く生じるため、特にフォローアップが重要である`
+  },
+  {
+    id: 'q2ex1', theme: '2', year: '追加',
+    num: '追加①', text: '消費者の知覚プロセスにおける「選択的注意」「選択的歪曲」「選択的保持」の違いを説明せよ。',
+    keywords: ['選択的注意', '選択的歪曲', '選択的保持', '知覚'],
+    hint: '3つの概念それぞれの定義と、どのフェーズで起きるかを整理する',
+    answer: `①選択的注意：消費者は毎日数千もの情報刺激にさらされるが、そのうち自分に関連性が高い・興味ある情報にのみ注意を向けるメカニズム（例：車が欲しいときだけ自動車広告が目に入る）\n\n②選択的歪曲：受け取った情報を既存の信念・期待に沿うよう解釈・変形するメカニズム。中立的な情報も自分に都合よく解釈される（例：好きなブランドへの批判を「誇張」と思う）\n\n③選択的保持：信念を支持する情報だけを記憶に残し、矛盾する情報は忘れてしまうメカニズム（例：気に入った製品の長所は覚えているが短所は忘れる）\n\nこれら3つはセットで機能し、消費者はあらゆる段階でフィルタリングを行っている。マーケターはこの特性を踏まえて広告・メッセージを設計する必要がある。`
+  },
+
+  // テーマ3
+  {
+    id: 'q31', theme: '3', year: '昨年',
+    num: '問31', text: '製品の属性（コトラーの5層モデル）を5つ挙げて説明せよ。',
+    keywords: ['コア便益', '基本製品', '期待製品', '拡張製品', '潜在製品'],
+    hint: '5つの層を内側から順番に。それぞれの定義と具体例をセットで',
+    answer: `コトラー（Kotler）は製品の価値を5つの層で捉える。\n\n①コア便益（Core Benefit）：製品が提供する根本的な便益。スマートフォンなら「いつでも誰とでも繋がれる」という便益。\n\n②基本製品（Basic Product）：コア便益を実現する最低限の物理的形態。通話・メール機能を持つ端末本体。\n\n③期待製品（Expected Product）：購買者が通常期待する属性や条件の集合。スマートフォンなら高画質カメラ・長時間バッテリーなど「当たり前」の品質。\n\n④拡張製品（Augmented Product）：顧客の期待を超える付加価値・サービス。24時間サポート、下取りサービス、保証延長など。現代の競争はこの層で行われることが多い。\n\n⑤潜在製品（Potential Product）：将来的に実現しうる全ての拡張・変化の可能性。AR/VR統合、健康モニタリング連携など。企業の革新方向を示す層。`
+  },
+  {
+    id: 'q32', theme: '3', year: '昨年',
+    num: '問32', text: 'コモディティ化が起こる要因を、需要と供給の視点から説明せよ。',
+    keywords: ['コモディティ化', '需要', '供給', '模倣', '価格競争'],
+    hint: '需要側（消費者側）と供給側（企業側）それぞれの要因を整理して論述',
+    answer: `コモディティ化とは、製品間の差別化が失われ価格だけで競争が行われるようになる現象である。\n\n【需要側の要因】\n消費者が製品品質の差を認識できなくなることで発生する。製品の基本性能が全体的に底上げされると「どれも同じ」という認識が広がり、価格感度が上昇する。消費者がブランドより価格を判断基準にするようになるため、差別化が意味をなさなくなる。\n\n【供給側の要因】\n技術のオープン化・模倣の容易化により参入障壁が低下する。製造コストの低下・グローバル競争の激化が価格圧力を生む。製品ライフサイクルが成熟・衰退段階に入ると、機能・品質の優位性が失われやすい。\n\nこれら需要側・供給側の要因が重なることでコモディティ化が加速する。`
+  },
+  {
+    id: 'q33', theme: '3', year: '昨年',
+    num: '問33', text: 'コモディティ化が進むと市場はどのようになるか説明せよ。',
+    keywords: ['価格競争', '利益率', '寡占化', '撤退'],
+    hint: '市場構造の変化（プレイヤー数・価格・利益率・競争様式）を具体的に論述',
+    answer: `コモディティ化が進んだ市場では以下の変化が起きる。\n\n①価格競争の激化：差別化ができない企業は価格を下げることでシェアを確保しようとする。各社が値下げを繰り返す価格競争が激化する。\n\n②業界全体の利益率の低下：値下げ競争の結果、製品の粗利益率が低下し、企業全体の収益性が悪化する。\n\n③弱者の撤退・市場の寡占化：体力のない中小企業が利益を出せず撤退し、大手企業によって市場が寡占化される傾向がある。規模の経済を活かせる大企業が低コストで生き残る。\n\n④顧客の交渉力の増大：選択肢が多く差別化がない状態では買い手（顧客）の交渉力が高まり、さらなる価格引き下げ圧力がかかる（ポーターの5フォース）。`
+  },
+  {
+    id: 'q34', theme: '3', year: '昨年',
+    num: '問34', text: 'コモディティ化からの脱却戦略を多面的に論述せよ。',
+    keywords: ['差別化', 'ブランド', 'イノベーション', 'サービス', 'ニッチ'],
+    hint: '複数の戦略方向（製品・ブランド・サービス・ニッチ・顧客関係）から論述',
+    answer: `コモディティ化から脱却するための戦略は多面的に捉えられる。\n\n①製品革新（プロダクトイノベーション）：新技術・新機能で競合が模倣できない差別化を実現する。例：ダイソンの羽根なし扇風機で掃除機市場を再定義。\n\n②ブランド構築：機能的価値を超えた感情的・象徴的価値を顧客に提供し、価格プレミアムを獲得する。例：アップルのデザイン哲学・エコシステムによるブランド・エクイティ。\n\n③サービス化（サービタイゼーション）：製品の拡張製品・潜在製品領域でサービスを付加し、競合が模倣しにくい価値を作る。例：コマツが建機＋稼働管理IoTシステムを提供。\n\n④ニッチ市場への特化：特定の顧客セグメントに特化することで、汎用市場の価格競争を避ける。\n\n⑤顧客関係の強化：ロイヤルティプログラム・CRM・サブスクリプションで顧客を囲い込み、スイッチングコストを高める。`
+  },
+
+  // テーマ4
+  {
+    id: 'q41', theme: '4', year: '昨年',
+    num: '問41', text: '固定費200万円、販売単価1,500円、変動費単位900円のとき、損益分岐点販売量を計算し、その意義を説明せよ。',
+    keywords: ['損益分岐点', '固定費', '変動費', '限界利益'],
+    hint: 'まず計算式を示して計算。次に損益分岐点の経営的意義を述べる',
+    answer: `【計算】\n損益分岐点販売量 = 固定費 ÷（販売単価 − 変動費単位）\n= 2,000,000 ÷（1,500 − 900）\n= 2,000,000 ÷ 600\n= 3,334個（切り上げ）\n\nこの3,334個が損益分岐点（利益ゼロ）の販売数量となる。\n\n【意義】\n損益分岐点販売量は価格設定・販促戦略の下限基準として機能する。この数量を下回れば損失が発生するため、最低限達成すべき販売目標となる。また、価格変更や変動費変化がどの程度利益に影響するかを「感度分析」するツールとしても活用でき、キャンペーンや割引施策の採算性判断に使われる。`
+  },
+  {
+    id: 'q42', theme: '4', year: '昨年',
+    num: '問42', text: 'カニバリゼーションとは何か。「交差弾力性」「価格」「需要」の言葉を使って説明せよ。',
+    keywords: ['カニバリゼーション', '交差弾力性', '価格', '需要'],
+    hint: 'カニバリの定義→交差弾力性の概念を使った説明→マーケティングへの示唆',
+    answer: `カニバリゼーション（Cannibalization：共食い）とは、自社の新製品・プロモーションが自社の既存製品の売上・需要を侵食する現象である。\n\n交差弾力性（Cross-Price Elasticity）とは、ある製品Aの価格変化が別製品Bの需要量に与える影響の度合いを示す指標である。\n\n交差弾力性 = 製品Bの需要変化率 ÷ 製品Aの価格変化率\n\n自社製品間で交差弾力性が高い（正の値が大きい）場合、カニバリゼーションが起きやすい。例えば自社の低価格新製品を投入した際、その製品の需要が増えた分だけ高価格既存製品の需要が減少するケースがこれにあたる。\n\nマーケティング上の対策として、自社製品間でターゲット・価格帯・機能を明確に差別化し、交差弾力性を低くすることでカニバリゼーションを最小化できる。ただし市場全体の拡大（パイの拡大）につながる場合は、一定のカニバリは許容される戦略的判断となる。`
+  },
+  {
+    id: 'q43', theme: '4', year: '昨年',
+    num: '問43', text: '規模の経済と経験曲線効果を説明し、両者の共通点と違いを述べよ。',
+    keywords: ['規模の経済', '経験曲線', '固定費', '学習効果', '累積生産量'],
+    hint: 'それぞれ定義→メカニズム（なぜコストが下がるか）→共通点と違いを対比',
+    answer: `【規模の経済（Economies of Scale）】\n生産規模（生産数量）が拡大するにつれて単位あたりコストが低下する現象。固定費（設備費・管理費）を多くの製品で分散できることや、原材料の一括大量購買によるコスト削減が主な要因。\n\n【経験曲線効果（Experience Curve Effect）】\n累積生産量が増えるにつれて単位あたりコストが低下する現象。ボストン・コンサルティング・グループが提唱。生産工程の改善・学習効果・スキルの蓄積・製品設計の最適化など「経験の積み重ね」によって生産性が向上する。\n\n【共通点】\nどちらも生産量の増加に伴いコストが低下する。大量生産戦略の理論的根拠となり、コスト競争優位の源泉となる点で共通している。\n\n【違い】\n規模の経済は「ある時点での生産規模の大きさ」がポイント（静的・スタティック）。同じ時点で多く作れるかどうかが重要。一方、経験曲線効果は「時間をかけた累積経験量」がポイント（動的・ダイナミック）。長期間同一分野で生産し続けた企業ほど有利になる。`
+  },
+  {
+    id: 'q44', theme: '4', year: '昨年',
+    num: '問44', text: 'ポテトチップスの「実質値下げ（内容量増加・価格維持）」を行う理由を、消費者行動と競合の反応の視点から説明せよ。',
+    keywords: ['消費者行動', '競合', '価格', '知覚', '対抗値下げ'],
+    hint: '消費者側：価格変化より量変化に鈍感・端数価格維持。競合側：価格競争の回避',
+    answer: `価格を変えずに内容量を増やす「実質値下げ」を選ぶ理由は以下の通りである。\n\n【消費者行動の視点】\n①価格の硬直性：消費者は慣れ親しんだ価格帯（例：100円、200円）への敏感度が高い一方、内容量の変化には相対的に鈍感な傾向がある。価格変更なしで内容量を増やすことで「お得感」を演出しつつ、価格の安定感を維持できる。\n②知覚価値の変化：「値下げ」より「増量」の方が消費者の購買意欲を刺激しやすい（ボーナス効果）。「同じ価格でもっともらえる」という得感が購買を促進する。\n③戻しやすさ：内容量の増量後に元の量に戻すことは消費者の反発が比較的少ないが、値下げ後に値上げすると強い反発を生む（価格の下方硬直性）。\n\n【競合の反応の視点】\n①価格競争の回避：明示的な価格引き下げは競合の対抗値下げ（価格競争）を誘発しやすい。内容量変更では直接的な価格競争を回避できる。\n②競合の気づきにくさ：内容量の変更は価格変更ほど目立ちにくく、競合が察知して即座に対応することが難しい。`
+  },
+
+  // 追加問題
+  {
+    id: 'qex1', theme: '1', year: '追加',
+    num: '追加②', text: 'ポジショニングとは何か。知覚マップ（パーセプションマップ）を用いてどのように活用するか説明せよ。',
+    keywords: ['ポジショニング', '知覚マップ', '競合', 'ポジション'],
+    hint: 'ポジショニングの定義→知覚マップの仕組み→競合との差別化への活用',
+    answer: `ポジショニングとは、ターゲット顧客の心の中に自社製品・ブランドの独自のポジション（位置）を形成するための戦略的取り組みである。競合との差別化を顧客の知覚（認識）において実現することを目的とする。\n\n知覚マップ（パーセプションマップ）は、2つの軸（例：高価格↔低価格、高機能↔シンプル）で競合製品と自社製品の知覚上の位置を視覚化する手法。顧客調査によってポジションを測定し、競合と自社の位置関係を把握する。\n\n活用法：①競合が占めていない「空白地帯」を発見する②自社が狙うポジションと現状の知覚のギャップを特定する③マーケティングミックスをどう調整すれば望ましいポジションに移行できるかを検討する`
+  },
+  {
+    id: 'qex2', theme: '4', year: '追加',
+    num: '追加③', text: 'スキミング価格とペネトレーション価格の違いを説明し、それぞれが有効な市場条件を述べよ。',
+    keywords: ['スキミング', 'ペネトレーション', '市場参入', '価格戦略'],
+    hint: 'それぞれの定義→メリット・デメリット→有効な市場条件（需要の価格弾力性・競合状況）',
+    answer: `【スキミング価格（Skimming Pricing）】\n新製品投入時に高価格を設定し、価格感度の低い先行ユーザー層から利益を搾取（スキム）する戦略。その後段階的に価格を下げる。\n\n有効な条件：価格感度が低い早期採用者が存在する・競合の参入が遅い・製品が明確な差別化優位を持つ・開発コスト回収が急務のとき\n\n【ペネトレーション価格（Penetration Pricing）】\n新製品投入時に低価格を設定し、市場シェアを素早く獲得する戦略。規模の経済・経験曲線効果でコストを下げてから利益を確保する。\n\n有効な条件：需要の価格弾力性が高い・競合の参入が早い・規模の経済が働く市場・ネットワーク効果がある製品（SNS等）・消費者のトライアル（試用）を促したいとき\n\n【選択の考え方】革新的で模倣困難な高付加価値製品→スキミング。市場シェア最大化・競合参入阻止が優先→ペネトレーション`
+  },
+
+  // ===== テーマ5: マーケティング基礎 =====
+  {
+    id: 'q5a', theme: '5', year: '追加',
+    num: 'T5-①', text: 'マーケティング近視眼とは何か。事例を挙げて、企業がどのように事業を定義すべきか論述せよ。',
+    keywords: ['マーケティング近視眼', '事業定義', '便益', 'Who・What・How'],
+    hint: 'レビットの概念→自社の定義が狭すぎる問題→エーベルの3軸で事業を再定義',
+    answer: `マーケティング近視眼（Marketing Myopia）とはセオドア・レビット（1960年）が指摘した概念で、企業が「製品・技術」に焦点を当てすぎ、顧客が本当に求める「便益」を見失う誤りを指す。\n\n【事例】米国の鉄道会社は自社を「鉄道事業者」と定義したため、自動車・航空機の台頭を「別業種の話」として軽視し、衰退した。もし「輸送・移動サービス事業者」と定義していれば、代替手段にも対応できた可能性がある。\n\n【事業定義の方法】エーベルが提唱した3軸：①Who（誰に：顧客グループ）②What（何の便益を：顧客機能）③How（どの技術・手段で）を用いて事業を定義することで、近視眼を回避できる。製品ではなく「顧客への価値・便益」を軸に据えることが重要である。`
+  },
+  {
+    id: 'q5b', theme: '5', year: '追加',
+    num: 'T5-②', text: 'SWOT分析の4象限を説明し、SO・ST・WO・WTそれぞれの戦略オプションを述べよ。',
+    keywords: ['SWOT', '強み', '弱み', '機会', '脅威'],
+    hint: 'まずSWOTの4要素を定義→次に4つのクロス分析（SO/ST/WO/WT）の戦略方向を説明',
+    answer: `SWOT分析は外部環境（機会O・脅威T）と内部環境（強みS・弱みW）を4象限で整理するフレームワークである。\n\n①SO戦略（強み×機会）：自社の強みを活かして市場機会を最大限に取り込む「積極的成長戦略」。例：技術力を活かして新興市場に先行参入。\n\n②ST戦略（強み×脅威）：自社の強みで外部脅威を回避・最小化する「差別化対応戦略」。例：ブランド力を活かして新規参入競合の攻勢に対抗。\n\n③WO戦略（弱み×機会）：弱みを補強または外部資源を活用して機会を取り込む「内部強化戦略」。例：物流機能の弱さをEC会社との提携で補い、D2C市場に参入。\n\n④WT戦略（弱み×脅威）：弱みと脅威が重なる最悪シナリオを最小化する「防衛・縮退戦略」。例：競争力の低い事業を撤退し経営資源を集中する。`
+  },
+
+  // ===== テーマ6: マーケティングリサーチ =====
+  {
+    id: 'q6a', theme: '6', year: '追加',
+    num: 'T6-①', text: '定量調査と定性調査の違いを説明し、それぞれが適切な調査目的を述べよ。',
+    keywords: ['定量調査', '定性調査', '仮説検証', '仮説生成'],
+    hint: '定義の違い（数値 vs 言葉・行動）→用途・強みの違い→具体的な手法例',
+    answer: `【定量調査】数値データを大量に収集し統計的に分析する手法。アンケート・Web調査などが代表例。「何が・どのくらい」の規模・頻度・割合を把握するのに適する。事前に立てた仮説を検証する「仮説検証型」のリサーチに向く。\n\n【定性調査】少数の対象者から言葉・行動・文脈を深く収集・解釈する手法。フォーカスグループインタビュー（FGI）・デプスインタビュー・エスノグラフィーが代表例。「なぜ・どのように」という動機・意味・プロセスを理解するのに適する。「仮説生成型」のリサーチ（探索的リサーチ）向き。\n\n【使い分け】新製品アイデアの探索→定性調査で洞察を得る。その後、アイデアの市場規模・受容度→定量調査で検証する。両者を組み合わせることで意思決定の精度が上がる。`
+  },
+  {
+    id: 'q6b', theme: '6', year: '追加',
+    num: 'T6-②', text: 'マーケティングリサーチのプロセスを順番に説明し、各ステップで注意すべき点を述べよ。',
+    keywords: ['リサーチ設計', '1次データ', '2次データ', '調査目的'],
+    hint: '問題定義→設計→データ収集→分析→報告の5ステップ。各段階のポイント',
+    answer: `マーケティングリサーチは以下の5ステップで進める。\n\n①問題の明確化：リサーチの目的・調査すべき問いを明確にする。問題の定義が曖昧だと、有用なデータが得られない。経営上の意思決定に直結する問いを設定することが重要。\n\n②リサーチ設計：仮説・調査方法（定量/定性）・サンプリング・スケジュールを決める。探索的・記述的・因果的リサーチの中から目的に合うタイプを選択する。\n\n③データ収集：まず2次データ（既存資料・統計）を探し活用コストを下げる。不足する場合は1次データ（新規調査）を収集する。標本の代表性・回答バイアスに注意。\n\n④分析：集計・統計処理・クロス集計などで意味を読み取る。相関と因果の混同に注意。\n\n⑤報告・活用：調査結果を意思決定者に分かりやすく伝える。数字だけでなくインサイト（示唆）を示すことが重要。`
+  },
+
+  // ===== テーマ7: ブランド =====
+  {
+    id: 'q7a', theme: '7', year: '追加',
+    num: 'T7-①', text: 'ブランド・エクイティとは何か。アーカーの4資産を使って説明し、マーケティング上の意義を述べよ。',
+    keywords: ['ブランド・エクイティ', 'ブランド認知', '知覚品質', 'ブランド連想', 'ロイヤルティ'],
+    hint: 'ブランド・エクイティの定義→アーカー4資産の説明→なぜ重要か（プレミアム価格・参入障壁）',
+    answer: `ブランド・エクイティとは、ブランド名やシンボルと結びついた資産・負債の集合で、製品やサービスが企業・顧客にもたらす価値を増大または減少させるものである（アーカー）。\n\nアーカーの4資産：\n①ブランド認知：消費者がブランドを知っている・思い出せる程度。認知があることで検討対象に入る（考慮集合への参入）。\n②知覚品質：消費者が感じるブランドの品質水準。実際の品質ではなく「知覚された品質」がプレミアム価格設定を可能にする。\n③ブランド連想：ブランドに結びついた連想ネットワーク（属性・人物・感情など）。差別化・購買理由の源泉となる。\n④ブランド・ロイヤルティ：繰り返し選択する忠誠度。高いロイヤルティは安定した売上と口コミを生む。\n\n【マーケティング上の意義】強いブランド・エクイティは①価格プレミアムの獲得②新規参入への障壁③流通交渉力の強化④新製品拡張時のリスク低減をもたらす。`
+  },
+  {
+    id: 'q7b', theme: '7', year: '追加',
+    num: 'T7-②', text: 'ブランド拡張のメリットと危険性を説明せよ。',
+    keywords: ['ブランド拡張', 'ブランド希薄化', '連想', 'カニバリゼーション'],
+    hint: 'ブランド拡張の定義→メリット（認知活用・コスト）→危険性（希薄化・イメージ毀損）',
+    answer: `ブランド拡張とは、既存ブランドを新しいカテゴリーの製品・サービスに適用することである。\n\n【メリット】\n①既存ブランドの認知・好感度を活用でき、新製品の認知獲得コストが低減する。\n②消費者は既存ブランドへの信頼を新製品に転移させるため、試用リスクを感じにくい（採用を促進）。\n③販促費・広告費の効率化。\n\n【危険性】\n①ブランド希薄化（Brand Dilution）：既存ブランドのイメージや連想が新カテゴリーとの組み合わせで弱まる。特にカテゴリーが遠いほど連想の混乱が起きやすい。\n②既存製品のカニバリゼーション：拡張製品が既存製品の顧客を奪う可能性。\n③失敗時のブランドイメージへの悪影響：拡張製品が低品質の場合、コア・ブランドへの評価も下がる（ネガティブスピルオーバー）。\n\nブランド拡張が成功するには、コア・ブランドの連想と新カテゴリーの間に十分な「適合性（Fit）」が必要である。`
+  },
+
+  // ===== テーマ8: 流通 =====
+  {
+    id: 'q8a', theme: '8', year: '追加',
+    num: 'T8-①', text: '流通チャネルの「長さ」と「幅（カバレッジ）」について説明し、それぞれの選択基準を述べよ。',
+    keywords: ['チャネルの長さ', '集中的流通', '選択的流通', '排他的流通'],
+    hint: '長さ（中間業者の段数）と幅（流通密度）の2軸を整理。製品特性・ターゲットとの対応',
+    answer: `【チャネルの長さ】メーカーから最終消費者までの中間業者の段数。\n・直接流通（0段階）：メーカー→消費者。BtoB・高額品・カスタム品に適合。\n・1段階：メーカー→小売→消費者。衣料・家電など。\n・2段階：メーカー→卸→小売→消費者。食品・日用品など。\n選択基準：製品の複雑性（複雑→直接）、市場の地理的広がり（広い→長い）、ロットサイズ（小さい→卸が効率的）。\n\n【チャネルの幅（カバレッジ）】同一段階に使う中間業者の数・密度。\n①集中的（開放的）流通：できるだけ多くの店舗を使う。最寄品（コンビニ・スーパー）向け。認知・購買機会の最大化が目的。\n②選択的流通：一定基準を満たす店舗のみを選定。電化製品・スポーツ用品など。ブランドイメージ維持と一定の市場カバレッジを両立。\n③排他的（専属的）流通：特定地域に1〜2店のみ。高級ブランド・自動車ディーラー。ブランドの希少性・イメージ維持が最優先。`
+  },
+  {
+    id: 'q8b', theme: '8', year: '追加',
+    num: 'T8-②', text: 'オムニチャネルとマルチチャネルの違いを述べ、小売業者がオムニチャネルに移行すべき理由を説明せよ。',
+    keywords: ['オムニチャネル', 'マルチチャネル', '顧客体験', 'シームレス'],
+    hint: 'マルチ（複数チャネルが独立）とオムニ（統合・シームレス）の差→顧客行動の変化→移行の必要性',
+    answer: `【マルチチャネル】実店舗・EC・アプリ等複数の販売チャネルを持つが、各チャネルが独立して運営されている状態。在庫・顧客データ・価格が統一されておらず、チャネル間で顧客体験が断絶する。\n\n【オムニチャネル】すべての販売・接点チャネルを統合し、どこでも一貫したシームレスな顧客体験を提供する状態。在庫・購買履歴・ポイントがチャネル横断で共有される。\n\n【移行すべき理由】\n①現代の消費者はオンラインで調べて実店舗で買う（ROPO）、または実店舗で試してECで注文するなど、チャネルを自在に組み合わせる「クロスチャネル行動」をとる。\n②顧客が「どのチャネルでも同じ体験」を期待するようになっており、チャネル間の体験の断絶は顧客満足・ロイヤルティを損なう。\n③統合されたデータにより、顧客の購買行動全体を把握でき、パーソナライズしたマーケティングが可能になる。`
+  },
+
+  // ===== テーマ9: プロモーション =====
+  {
+    id: 'q9a', theme: '9', year: '追加',
+    num: 'T9-①', text: 'IMC（統合型マーケティングコミュニケーション）とは何か。なぜ重要になっているのかを、メディア環境の変化と結びつけて説明せよ。',
+    keywords: ['IMC', '統合', 'メディア断片化', '一貫したメッセージ'],
+    hint: 'IMCの定義→なぜ統合が必要か（メディアの断片化）→効果',
+    answer: `IMC（Integrated Marketing Communications：統合型マーケティングコミュニケーション）とは、広告・PR・人的販売・SP・デジタルなどすべてのコミュニケーション手段を戦略的に統合し、ターゲット顧客に一貫したメッセージを伝える考え方・実践である。\n\n【なぜ重要か：メディア環境の変化】\n①メディアの断片化：テレビ・新聞・SNS・動画・メール等、消費者が接触するメディアが急増・多様化し、単一メディアでリーチが困難になった。\n②消費者の接触点の増加：購買前に複数のメディアで情報収集する消費者が増え、すべての接点でメッセージが一貫していないとブランドへの信頼が低下する。\n③情報過多時代：メッセージが統合されることで印象が強化・記憶されやすくなる（相乗効果）。\n\n【IMCの効果】ブランドの一貫したイメージ構築、コスト効率の向上、各コミュニケーション手段の相互補完による効果最大化が実現する。`
+  },
+  {
+    id: 'q9b', theme: '9', year: '追加',
+    num: 'T9-②', text: 'プッシュ戦略とプル戦略の違いを説明し、それぞれが有効な状況を述べよ。',
+    keywords: ['プッシュ', 'プル', 'チャネル', '消費者需要'],
+    hint: 'プッシュ（流通への働きかけ）vsプル（消費者への広告）→それぞれ有効な条件',
+    answer: `【プッシュ戦略】メーカーが卸・小売等のチャネルメンバーに人的販売・SP・取引条件改善などで働きかけ、流通を通じて製品を消費者に「押し出す」戦略。流通が積極的に売ってくれることを目指す。\n\n有効な状況：①ブランドがまだ消費者に認知されていない新製品②消費者が店頭で比較購買する製品③流通チャネルへの依存度が高い業界④B2Bマーケティング。\n\n【プル戦略】メーカーが消費者に直接広告・プロモーションを行い、消費者が「欲しい」という需要を喚起して、小売店を通じて引き寄せる戦略。消費者が小売に指名購買を求めることでチャネルを動かす。\n\n有効な状況：①確立されたブランドで強いブランド選好がある②消費者が特定ブランドを指名購買する傾向が強い③広告で差別化ポイントを伝えやすい製品④D2C（直販）モデル。\n\n【実際の活用】多くの企業はプッシュとプルを組み合わせて使用する。新製品導入初期はプッシュ中心、成熟期にはプル中心に移行するケースが多い。`
+  },
+
+  // ===== テーマ10: 競争戦略 =====
+  {
+    id: 'q10a', theme: '10', year: '追加',
+    num: 'T10-①', text: 'ポーターの5フォース分析を説明し、ある業界の収益性が高くなる条件を論述せよ。',
+    keywords: ['5フォース', '参入障壁', '買い手の交渉力', '代替品', '競争強度'],
+    hint: '5つの力を定義→それぞれが弱い（業界に有利な）状態を説明→高収益業界の条件',
+    answer: `ポーターの5フォース分析は業界の競争強度と収益性を規定する5つの力を分析するフレームワークである。\n\n5つの力：①既存競合間の敵対関係②新規参入の脅威③代替品の脅威④買い手（顧客）の交渉力⑤売り手（供給者）の交渉力。\n\n【業界の収益性が高くなる条件（各フォースが弱い状態）】\n①既存競合が少なく製品差別化が高い→価格競争が起きにくい。\n②高い参入障壁がある（規模の経済・ブランド・規制・特許）→新規参入者が入りにくい。\n③代替品が存在しない・スイッチングコストが高い→顧客が他カテゴリーへ移りにくい。\n④買い手が分散していてスイッチングコストが高い→価格交渉力を行使されにくい。\n⑤供給者が多く代替可能→仕入れコストが安定する。\n\n5つの力がすべて弱い業界は高収益だが、現実には一つ以上の強い力が存在することが多く、その力を分析して競争戦略を立案することが重要である。`
+  },
+  {
+    id: 'q10b', theme: '10', year: '追加',
+    num: 'T10-②', text: '競争地位別戦略（コトラー）のリーダー・チャレンジャー・フォロワー・ニッチャーについて、それぞれの戦略を説明せよ。',
+    keywords: ['リーダー', 'チャレンジャー', 'フォロワー', 'ニッチャー', '市場シェア'],
+    hint: '4つの地位の定義・特徴→各地位にふさわしい戦略方向を説明',
+    answer: `コトラーは市場シェアに基づいて企業を4つの地位に分類し、各地位に応じた戦略を提示した。\n\n①リーダー：市場シェア最大の企業。戦略：全市場の拡大（市場そのものを育てる）、全方位防衛（あらゆる競合の攻撃に対応）、市場シェアの維持・拡大。例：コカ・コーラ、トヨタ。\n\n②チャレンジャー：2〜3位企業。リーダーのシェアを奪いたい。戦略：リーダーへの正面攻撃または弱点への側面攻撃。価格・機能・セグメントでの差別化でリーダーの隙を突く。\n\n③フォロワー：リーダーの成功を模倣し、開発投資を抑えてコストを下げる企業。戦略：リーダー・チャレンジャーの製品を素早く模倣・低価格提供。正面衝突を避け、着実な利益確保を優先。\n\n④ニッチャー：大手が参入しない特定市場（ニッチ）に特化する企業。戦略：専門化によるプレミアム価格の実現。小さな市場で高収益を獲得。リーダーに対抗するのではなく大手の「隙間」で生きる。`
+  },
+
+  // ===== テーマ11: 事業戦略 =====
+  {
+    id: 'q11x', theme: '11', year: '追加',
+    num: 'T11-①', text: 'アンゾフの成長マトリックスを説明し、各象限のリスクと有効な条件を述べよ。',
+    keywords: ['アンゾフ', '市場浸透', '製品開発', '市場開拓', '多角化'],
+    hint: '4象限の定義→各象限のリスクレベル（低→高）→有効な条件',
+    answer: `アンゾフの成長マトリックスは「製品（既存/新）×市場（既存/新）」の4象限で企業の成長戦略オプションを整理したフレームワーク。\n\n①市場浸透（既存製品×既存市場）：最もリスクが低い。現在の製品を現在の市場でより多く売る。有効条件：市場がまだ成熟していない・競合シェアを奪う余地がある。手段：価格引き下げ・プロモーション強化・使用頻度向上。\n\n②製品開発（新製品×既存市場）：既存顧客のニーズの深掘り。有効条件：顧客との信頼関係が強い・既存市場の成長余地が少ない。手段：新機能追加・ライン拡張。\n\n③市場開拓（既存製品×新市場）：地域・顧客層の拡大。有効条件：既存製品に競争力がある・未開拓セグメントが存在する。手段：地理的拡大・新セグメントターゲティング。\n\n④多角化（新製品×新市場）：最もリスクが高い。知識・経験がない領域に参入。有効条件：コア事業が成熟し新たな成長源が必要・強力なコア技術/ブランドを新分野に活用できる。関連多角化（シナジーあり）と非関連多角化（シナジーなし）に分かれる。`
+  },
+  {
+    id: 'q11y', theme: '11', year: '追加',
+    num: 'T11-②', text: 'BCGのPPM（プロダクト・ポートフォリオ・マネジメント）の4象限を説明し、その限界についても述べよ。',
+    keywords: ['PPM', '花形', '金のなる木', '問題児', '負け犬', '相対シェア', '市場成長率'],
+    hint: 'PPMの2軸（市場成長率×相対シェア）を定義→4象限の説明→PPMの問題点・限界',
+    answer: `PPMはBCGが開発した事業ポートフォリオ管理ツール。縦軸：市場成長率（高/低）、横軸：相対市場シェア（高/低）の4象限で事業を評価し、資源配分を決定する。\n\n4象限：\n①花形（Star）：高成長・高シェア。成長維持のため投資が必要だがキャッシュも生む。→投資継続。\n②金のなる木（Cash Cow）：低成長・高シェア。投資が少なくてもキャッシュを生み続ける安定事業。→最低限の投資で収益最大化、他事業へ資金供給。\n③問題児（Question Mark）：高成長・低シェア。成長市場だが投資が必要でキャッシュが出ない。→選択と集中（伸ばすか撤退かを判断）。\n④負け犬（Dog）：低成長・低シェア。投資効率が低い衰退事業。→原則撤退し経営資源を解放。\n\n【PPMの限界】\n①指標が市場成長率と相対シェアの2つのみで、技術力・競合の質・シナジー効果を無視する。\n②「負け犬」でも撤退すると補完的な製品ライン全体が崩れる場合がある。\n③機械的な資源配分判断に使うと戦略的に重要な事業を誤って切り捨てる危険がある。`
+  },
+
+  // ===== テーマ12: CRM =====
+  {
+    id: 'q12a', theme: '12', year: '追加',
+    num: 'T12-①', text: '顧客生涯価値（CLV）の概念を説明し、CRM戦略においてCLVをどのように活用するか述べよ。',
+    keywords: ['顧客生涯価値', 'CLV', 'LTV', 'リテンション', 'CRM'],
+    hint: 'CLVの定義と計算の考え方→セグメント別投資配分への活用→顧客維持率との関係',
+    answer: `顧客生涯価値（CLV：Customer Lifetime Value、またはLTV）とは、ある顧客が取引を続ける期間全体を通じて企業にもたらす利益の現在価値の合計である。\n\n概算式：CLV ＝ 年間購買額 × 粗利率 × 継続年数 − 顧客獲得コスト\n\n【CRM戦略での活用】\n①顧客セグメントの優先順位づけ：CLVが高い優良顧客層に対してより多くのマーケティング投資を配分する（RFM分析との組み合わせが有効）。\n②顧客獲得の判断基準：顧客獲得コスト（CAC）がCLVを下回ることを投資の必要条件とする。CLV < CAC であれば採算が合わない。\n③リテンション施策の設計：顧客維持率が僅かに改善するだけでCLVが大幅に向上する（継続年数の増加）。離反しそうな顧客への早期介入施策が有効。\n④パーソナライズの精度向上：顧客ごとのCLV予測に基づき、个別のキャンペーンやオファーを最適化する。`
+  },
+  {
+    id: 'q12b', theme: '12', year: '追加',
+    num: 'T12-②', text: '関係性マーケティングと取引型マーケティングの違いを述べ、どのような市場で関係性型が有効かを説明せよ。',
+    keywords: ['関係性マーケティング', '取引型', '長期関係', 'スイッチングコスト'],
+    hint: '2つのパラダイムの対比→関係性型が有効な市場条件（競合多い・差別化困難・顧客生涯価値が高い）',
+    answer: `【取引型マーケティング（Transaction Marketing）】個々の取引（売買）を最大化することを目的とする。新規顧客獲得を重視。顧客を匿名の集合として扱い、単発の売買を積み重ねる。指標：売上・シェア。\n\n【関係性マーケティング（Relationship Marketing）】顧客との長期的な信頼関係の構築を目的とする。既存顧客の維持・深耕を重視。顧客を個別のパートナーとして扱い、継続的な価値共創を目指す。指標：顧客維持率・CLV・満足度。\n\n【関係性型が有効な市場条件】\n①競合製品が多く差別化が難しい市場（関係性が差別化要因になる）。\n②顧客生涯価値（CLV）が高い業界（一人の顧客を長く維持する価値が大きい：保険・金融・BtoB）。\n③スイッチングコストが低く離反リスクが高い市場（関係性で囲い込む必要がある）。\n④サービス業・BtoBなど人的接点が多い業態（信頼関係が価値の一部になる）。`
+  },
+
+  // ===== テーマ13: サービス =====
+  {
+    id: 'q13a', theme: '13', year: '追加',
+    num: 'T13-①', text: 'サービスの4特性（IHIP）を説明し、各特性がマーケティング上の課題となる理由と、その対応策を述べよ。',
+    keywords: ['無形性', '不可分性', '変動性', '消滅性', 'IHIP'],
+    hint: '4特性それぞれの定義→なぜ課題になるか→具体的なマーケティング対応策',
+    answer: `サービスは有形財と異なる4つの特性（IHIP）を持ち、それぞれマーケティング上の固有の課題を生む。\n\n①無形性（Intangibility）：サービスは購入前に見たり触ったりできない。→課題：品質の事前評価が困難で購買リスクが高い。→対策：施設・スタッフの外観など有形の手がかり提供、口コミ・保証・ケーススタディでリスクを低減。\n\n②不可分性（Inseparability）：生産と消費が同時に発生し、提供者と顧客が同席する必要がある。→課題：規模拡大が難しく、品質が提供者に依存する。→対策：従業員教育・サービス提供プロセスの標準化・複数拠点展開。\n\n③変動性（Variability）：提供者・顧客・状況によって品質が異なる。→課題：品質の均一化が困難。→対策：詳細なマニュアル化・研修・品質モニタリング・テクノロジーによる自動化。\n\n④消滅性（Perishability）：在庫できない。空席・空室は収益機会を永久に失う。→課題：需要変動への対応が困難。→対策：価格での需要調整（ダイナミックプライシング）・予約管理・パートタイム人員活用。`
+  },
+  {
+    id: 'q13b', theme: '13', year: '追加',
+    num: 'T13-②', text: 'サービスマーケティングの「7P」を説明し、製品マーケティングの4Pとの違いを述べよ。',
+    keywords: ['7P', 'People', 'Process', 'Physical Evidence', 'サービス'],
+    hint: '4Pの確認→サービス固有の3P（人・プロセス・物的証拠）の定義と重要性',
+    answer: `製品マーケティングの4P（Product・Price・Place・Promotion）は、サービスマーケティングでは不十分であり、サービス固有の3Pを追加した「7P」が必要とされる。\n\n【サービス固有の3P】\n⑤People（人）：サービスは人が提供するため、従業員の態度・スキル・外見が品質の重要な構成要素となる。内部マーケティング（従業員満足）→インタラクティブマーケティング（顧客接点での品質）の連鎖が重要。\n\n⑥Process（プロセス）：サービスが提供される手順・フロー・仕組み。顧客が体験するプロセス全体（カスタマージャーニー）をデザインすることで一貫した品質を担保する。\n\n⑦Physical Evidence（物的証拠）：サービスの無形性を補う有形の手がかり。店舗の内装・スタッフのユニフォーム・パンフレット・Webサイトのデザインなど、品質を視覚化する要素。\n\n【4Pとの違い】4Pは有形製品を前提に設計されており、「人・プロセス・物的証拠」という顧客体験を左右する重要要素が抜けている。サービス業では7P全体を統合的に設計することが競争力の源泉となる。`
+  },
+
+  // ===== テーマ14: デジタル・CSR =====
+  {
+    id: 'q14a', theme: '14', year: '追加',
+    num: 'T14-①', text: 'デジタルマーケティングが従来のマーケティングと根本的に異なる点を3つ挙げて論述せよ。',
+    keywords: ['デジタルマーケティング', '双方向性', 'パーソナライズ', '測定可能性'],
+    hint: '従来（マスマーケティング）との違いを軸に：双方向性・測定精度・個別最適化',
+    answer: `デジタルマーケティングが従来のマス・マーケティングと根本的に異なる点は以下の3つである。\n\n①双方向性（Interactive）：従来の広告はメーカー→消費者への一方向的なコミュニケーションだった。デジタルでは消費者がSNS・レビュー・動画でコンテンツを発信し（UGC）、他の消費者への影響力を持つ。企業は消費者の声にリアルタイムで応答する双方向コミュニケーションが必要になった。\n\n②個別パーソナライゼーション：マス広告は不特定多数に同じメッセージを送るが、デジタルでは行動・購買・属性データを活用して個人ごとに最適化されたメッセージ・タイミング・オファーを届けられる。「セグメント・オブ・ワン」の実現が可能になった。\n\n③測定可能性と即時最適化：従来の広告効果は測定が難しかったが（「広告費の半分は無駄。どっちが無駄かわからない」）、デジタルではCTR・CVR・ROAS・A/Bテスト等でほぼリアルタイムに効果を計測し、即座に改善できる。投資対効果の可視化が経営の意思決定を精緻化する。`
+  },
+  {
+    id: 'q14b', theme: '14', year: '追加',
+    num: 'T14-②', text: 'グローバルマーケティングにおける「標準化戦略」と「現地適応化（ローカライゼーション）戦略」の違いと、選択の基準を説明せよ。',
+    keywords: ['標準化', '現地適応化', 'グローカル', '文化差'],
+    hint: '2戦略の定義・メリデメ→どちらを選ぶかの判断基準（消費者ニーズの均質性・規模の経済・規制）',
+    answer: `【標準化戦略】製品・価格・流通・プロモーションを世界共通で展開する戦略。\nメリット：①規模の経済によるコスト削減②グローバルブランドとしての一貫したイメージ形成③マーケティング管理のシンプル化。\n例：コカ・コーラの世界共通のブランドイメージ。\n\n【現地適応化（ローカライゼーション）戦略】国・地域ごとに製品・マーケティングをカスタマイズする戦略。\nメリット：①現地の文化・嗜好・規制への適合②顧客受容性の向上③現地競合との差別化。\n例：マクドナルドの各国メニュー（日本のテリヤキバーガー等）。\n\n【選択基準】\n標準化が有効：①消費者ニーズが国際的に均質（高所得富裕層・若年グローバル層）②規制の差が小さい③規模の経済が競争力の源泉④グローバルなブランド統一が重要な業界（高級品・ハイテク）。\n\n現地適応化が有効：①文化的差異が大きい（食習慣・宗教・言語）②規制・法制度の差が大きい③現地競合が強く地域密着が差別化要因③価格感度・所得格差が著しい市場。\n\n多くのグローバル企業は「グローカル戦略」（コアは標準化・接触面は適応化）をとる。`
+  }
+];
+
+const FLASHCARDS = [
+  { front: '3C分析', hint: '戦略フレームワーク', back: '市場分析のフレームワーク。Customer（顧客）・Competitor（競合）・Company（自社）の3要素を分析し、競争優位の源泉（KSF）を発見する「状況分析」の手法。' },
+  { front: 'セグメンテーション変数', hint: '4種類', back: '①デモグラフィック（年齢・性別・所得）②ジオグラフィック（地域・都市規模）③サイコグラフィック（ライフスタイル・価値観）④行動変数（使用頻度・ロイヤルティ）' },
+  { front: '有効なセグメントの条件', hint: '5つの基準', back: '①測定可能性（規模を測定できる）②規模・収益性（売上が見込める）③アクセス可能性（到達できる）④差別化可能性（反応が違う）⑤実行可能性（コストが見合う）' },
+  { front: 'リキッド消費', hint: 'バウマンの概念', back: 'ジグムント・バウマンの「液状近代」から派生。消費者が製品を所有・固定するのではなく、流動的・一時的に利用する消費スタイル（例：Spotify、Netflix、カーシェア）' },
+  { front: '選択的歪曲', hint: '知覚の3プロセスの一つ', back: '消費者が受け取った情報を、自分の既存の信念・態度・期待に沿うよう解釈・変形する知覚的メカニズム。好きなブランドへの批判を「言いがかり」と解釈するなど。' },
+  { front: '認知的不協和', hint: 'フェスティンガー（1957）', back: '互いに矛盾する2つ以上の認知（信念・態度・行動）が同時に存在するとき生じる心理的不快感。購買後に「本当に正しかったか」という不安として現れる（購買後不協和）。' },
+  { front: '製品の属性5層', hint: 'コトラーのモデル', back: '①コア便益（根本的な価値）②基本製品（物理的形態）③期待製品（当然の品質）④拡張製品（期待を超える付加価値）⑤潜在製品（将来の拡張可能性）' },
+  { front: 'コモディティ化', hint: '需要・供給の両視点', back: '製品間の差別化が失われ価格のみで競争する現象。需要側：消費者が品質差を認識できなくなる。供給側：技術普及・模倣容易化・参入障壁低下。→価格競争激化・利益率低下・寡占化' },
+  { front: '損益分岐点販売量', hint: '計算式を覚える', back: 'BEP = 固定費 ÷（販売単価 − 変動費単位）\n= 固定費 ÷ 限界利益\n\n利益ゼロとなる最低限の販売数量。価格設定・割引の採算判断に使用。' },
+  { front: 'カニバリゼーション', hint: '交差弾力性と関連', back: '自社の新製品・施策が自社既存製品の需要を侵食する現象（共食い）。交差弾力性（製品Bの需要変化率÷製品Aの価格変化率）が正の値で大きいほどカニバリが起きやすい。' },
+  { front: '交差弾力性', hint: '正・負・ゼロの意味', back: '製品Aの価格変化が製品Bの需要に与える影響の度合い。\n正の値 → 代替財（競合する）\n負の値 → 補完財（一緒に使う）\nゼロ近傍 → 独立財' },
+  { front: '規模の経済 vs 経験曲線効果', hint: '共通点と違い', back: '共通：生産量増加でコスト低下\n\n規模の経済：ある時点の生産規模（固定費分散）→静的\n経験曲線効果：累積生産量の蓄積（学習効果）→動的\n\n違い：時間軸（同時点 vs 累積経験）' },
+  { front: 'スキミング価格', hint: '新製品投入戦略①', back: '新製品投入時に高価格設定→先行ユーザー（早期採用者）から利益を獲得→段階的に価格を下げる。有効条件：差別化明確・競合参入遅い・価格感度低い層が存在する' },
+  { front: 'ペネトレーション価格', hint: '新製品投入戦略②', back: '新製品投入時に低価格設定→素早く市場シェアを獲得。有効条件：価格弾力性が高い・競合参入が早い・規模の経済が働く・ネットワーク効果がある市場' },
+  { front: 'ポジショニング', hint: '知覚マップと関連', back: 'ターゲット顧客の心の中に自社製品・ブランドの独自ポジションを形成する戦略。知覚マップ（2軸で競合と自社の位置を視覚化）を使い、空白地帯・差別化機会を発見する。' },
+  { front: '購買意思決定プロセス', hint: '5ステップ', back: '①問題認識（ニーズを感じる）②情報探索（内部・外部情報を集める）③代替案評価（選択肢を比較）④購買決定（最良の選択をする）⑤購買後行動（満足/不満・認知的不協和）' },
+  { front: 'コモディティ化脱却戦略', hint: '5つのアプローチ', back: '①製品革新（新技術で再差別化）②ブランド構築（感情的価値でプレミアム化）③サービス化（拡張製品での付加価値）④ニッチ特化（価格競争を避ける）⑤顧客関係強化（囲い込み）' },
+  { front: 'マーケティングミックス（4P）', hint: '需要創造の手段', back: 'Product（製品）・Price（価格）・Place（流通）・Promotion（プロモーション）の4要素の統合的組み合わせ。3C分析をもとに差別化戦略を実行するツール。' },
+  { front: '選択的注意', hint: '知覚の3プロセスの一つ', back: '消費者が毎日大量の情報にさらされる中、自分に関連性が高い・興味ある情報にのみ注意を向けるメカニズム。欲しい商品の広告だけ目に入る現象がこれにあたる。' },
+  { front: '製品ライフサイクル（PLC）', hint: '4段階', back: '①導入期（知名度低・赤字）②成長期（急速な市場拡大・競合増）③成熟期（市場飽和・価格競争）④衰退期（売上・利益の低下）。各段階で適切なマーケティング戦略が異なる。' },
+
+  // テーマ5：マーケティング基礎
+  { front: 'マーケティング近視眼', hint: 'レビット（1960）', back: '企業が製品・技術に近視眼的に焦点を当て、顧客が本当に求める「便益」を見失う誤り（レビット）。鉄道会社が「輸送サービス」でなく「鉄道」と定義したため衰退した例が典型。' },
+  { front: '事業定義の3軸（エーベル）', hint: 'Who・What・How', back: 'Who（誰に：顧客グループ）・What（何の便益を：顧客機能）・How（どの技術・手段で）の3軸で事業を定義。製品ではなく便益起点で定義することでマーケティング近視眼を回避できる。' },
+  { front: 'SWOT×クロス分析', hint: '4つの戦略オプション', back: 'SO（強み×機会）：積極成長。ST（強み×脅威）：差別化対応。WO（弱み×機会）：内部強化。WT（弱み×脅威）：防衛・縮退。外部環境と内部環境を掛け合わせて戦略を導出する。' },
+  { front: 'マーケティング計画プロセス', hint: '5ステップ', back: '①状況分析（3C・SWOT）→②STP（セグメント・ターゲット・ポジション）→③マーケティングミックス設計（4P）→④実施→⑤評価・フィードバック。このサイクルを繰り返す。' },
+
+  // テーマ6：リサーチ
+  { front: 'マーケティングリサーチの3タイプ', hint: '目的で分類', back: '①探索的リサーチ（仮説生成・問題発見。FGI・文献）②記述的リサーチ（市場実態の把握。アンケート・観察）③因果的リサーチ（原因と結果の検証。実験・A/Bテスト）' },
+  { front: '1次データ vs 2次データ', hint: 'コストと目的適合性のトレードオフ', back: '1次データ：今回の目的のために新規収集（アンケート・インタビュー）。目的適合高・コスト高。\n2次データ：既存資料の活用（官公庁統計・業界レポート）。コスト低・目的に合わない場合あり。まず2次を探してから1次を収集するのが基本。' },
+  { front: 'FGI（フォーカスグループインタビュー）', hint: '定性調査の代表', back: '6〜10名程度のグループで司会（モデレーター）が議論を促す定性調査。参加者の相互作用で潜在的なニーズや態度が引き出される。定量調査の仮説生成・補完として活用。' },
+
+  // テーマ7：ブランド
+  { front: 'ブランド・エクイティ（アーカー）', hint: '4資産', back: 'ブランド名と結びついた資産価値。アーカーの4資産：①ブランド認知②知覚品質③ブランド連想④ブランド・ロイヤルティ。強いブランド・エクイティはプレミアム価格・参入障壁・拡張優位をもたらす。' },
+  { front: 'ブランド連想（Brand Association）', hint: 'ネットワーク構造', back: 'ブランドと結びついた属性・人物・感情・イメージの連想ネットワーク。強く・好ましく・ユニークな連想が理想（ケラー）。差別化ポイントと購買理由の源泉となる。' },
+  { front: 'ブランド希薄化（Brand Dilution）', hint: 'ブランド拡張の失敗', back: 'ブランド拡張が失敗する際に起きる現象。コア・ブランドのイメージと乖離した製品・カテゴリーに拡張することで、既存ブランドの連想やイメージが弱まる・混乱する。' },
+  { front: '考慮集合（Evoked Set）', hint: '購買候補ブランド', back: '消費者が購買を考える際に選択肢として思い浮かべるブランドの集合（3〜5ブランド程度）。ブランド認知・想起がないと考慮集合に入れず、購買の土俵に立てない。' },
+
+  // テーマ8：流通
+  { front: '取引数最小化の原理', hint: '中間業者が存在する理由', back: 'メーカーが消費者に直接販売すると（メーカー数×消費者数）の取引が発生。卸・小売を挟むことで取引総数が劇的に減少し、流通の効率性が向上する。これが中間業者の存在意義。' },
+  { front: 'チャネルの3段階カバレッジ', hint: '流通密度の選択', back: '①集中的（開放的）流通：最大限の店舗→最寄品（菓子・飲料）。②選択的流通：一定基準の店舗のみ→電化製品・衣料。③排他的（専属的）流通：各地域に限定→高級ブランド・高額品。' },
+  { front: 'オムニチャネル', hint: 'マルチチャネルとの違い', back: '全チャネル（実店舗・EC・アプリ等）を統合しシームレスな顧客体験を提供する戦略。マルチチャネル（複数あるが独立）と異なり、在庫・顧客データ・ポイントがチャネル横断で統合されている。' },
+
+  // テーマ9：プロモーション
+  { front: 'IMC（統合型マーケティングコミュニケーション）', hint: '全手段を統合', back: '広告・PR・人的販売・SP・デジタルなどすべてのコミュニケーション手段を戦略的に統合し、一貫したメッセージでターゲット顧客に伝える考え方。メディア断片化に対応するため重要性が増している。' },
+  { front: 'AIDMA', hint: '消費者反応プロセス', back: 'Attention（注意）→Interest（関心）→Desire（欲求）→Memory（記憶）→Action（行動）。消費者が購買に至るプロセスを5段階で示すモデル。各段階に応じてコミュニケーション目標が変わる。' },
+  { front: 'プッシュ vs プル戦略', hint: 'コミュニケーションの方向', back: 'プッシュ：メーカー→チャネル（流通）へ働きかけ、流通から消費者へ押し出す。人的販売・SP。新製品・B2Bで有効。\nプル：メーカー→消費者へ広告し、消費者がチャネルを引っ張る需要を創る。確立ブランドで有効。' },
+  { front: 'PR（パブリック・リレーションズ）', hint: '広告との違い', back: '報道・メディアへの露出で第三者からの情報として伝わるため、広告より信頼性が高い。コストは低いが内容のコントロールが困難（編集権は媒体側）。クライシスコミュニケーションにも重要。' },
+
+  // テーマ10：競争戦略
+  { front: 'ポーターの3基本戦略', hint: 'コスト・差別化・集中', back: '①コスト・リーダーシップ：業界最低コストで競争優位。②差別化：独自性でプレミアム価格を正当化。③集中（ニッチ）：特定セグメントへの特化。スタック・イン・ザ・ミドル（中途半端）は危険。' },
+  { front: '参入障壁', hint: '5フォースの脅威を下げる', back: '新規参入者が市場に入りにくくする障壁。①規模の経済②製品差別化とブランド③スイッチングコスト④資本要件⑤流通チャネルへのアクセス⑥特許・規制・ライセンス。高いほど既存企業の収益が守られる。' },
+  { front: '競争地位別4戦略', hint: 'コトラーの分類', back: 'リーダー（シェア最大→市場拡大・全方位防衛）・チャレンジャー（2〜3位→差別化攻撃）・フォロワー（模倣・コスト削減）・ニッチャー（特定市場で高収益）。自社の地位を正確に認識することが戦略の出発点。' },
+
+  // テーマ11：事業戦略
+  { front: 'アンゾフの成長マトリックス', hint: '4象限のリスク比較', back: '市場浸透（リスク最小）→製品開発・市場開拓（中程度）→多角化（リスク最大）。既存市場・既存製品の組み合わせがリスクが低く、新市場・新製品の組み合わせがリスク高い。' },
+  { front: 'BCG・PPMの4象限', hint: '花形・金のなる木・問題児・負け犬', back: '花形（高成長・高シェア→投資継続）金のなる木（低成長・高シェア→収益最大化・他事業へ資金供給）問題児（高成長・低シェア→選択と集中）負け犬（低成長・低シェア→原則撤退）' },
+  { front: 'PPMの限界', hint: '2軸分析の問題点', back: '①2指標（成長率・シェア）のみで評価しシナジー・技術力・競合の質を無視。②「負け犬」撤退で他事業への補完が崩れる場合あり。③機械的適用は戦略的に重要な事業を誤って切り捨てるリスク。' },
+
+  // テーマ12：CRM
+  { front: '顧客生涯価値（CLV/LTV）', hint: 'CRM投資判断の基準', back: '顧客が取引を続ける期間全体で企業にもたらす利益の現在価値の合計。CLV = 年間購買額 × 粗利率 × 継続年数 − 顧客獲得コスト。顧客獲得コスト（CAC）がCLVを下回ることが採算の必要条件。' },
+  { front: 'RFM分析', hint: 'CRMの顧客分類', back: 'R（Recency：最終購買日）F（Frequency：購買頻度）M（Monetary：購買金額）の3指標で顧客をスコアリング・分類する手法。優良顧客を特定し、セグメント別に施策を最適化するために使用。' },
+  { front: 'スイッチングコスト', hint: '離反抑止の仕組み', back: '顧客が他社に乗り換える際に発生する金銭的・心理的・時間的コスト。高いほど離反リスクが下がる。例：サブスクの年契約・ポイントプログラム・専用機器への投資・データ移行コスト。CRMの離反防止施策として意図的に高める。' },
+
+  // テーマ13：サービス
+  { front: 'サービスの4特性（IHIP）', hint: '無形・不可分・変動・消滅', back: '①無形性（Intangibility）事前に確認できない→有形手がかり提供②不可分性（Inseparability）生産と消費が同時→従業員教育③変動性（Variability）品質が均一でない→標準化④消滅性（Perishability）在庫できない→価格で需要調整' },
+  { front: 'SERVQUAL', hint: 'サービス品質の5次元', back: 'サービス品質を期待と知覚のギャップで測定するモデル。5次元：①有形性②信頼性③応答性④確信性⑤共感性。期待＞知覚だと不満足、期待＜知覚だと満足・感動（WOM発生）。' },
+  { front: 'サービス・マーケティングの7P', hint: '4P＋3P', back: '4P（製品・価格・流通・プロモーション）に加え、サービス固有の3P：⑤People（従業員の質）⑥Process（サービス提供プロセス）⑦Physical Evidence（有形の手がかり・施設の外観等）を追加した枠組み。' },
+  { front: '内部マーケティング', hint: 'サービスの三角形', back: '従業員を内部顧客として扱い、従業員満足→顧客満足に結びつけるアプローチ。サービスの三角形：企業（内部マーケティング→従業員）企業（外部マーケティング→顧客）従業員（インタラクティブマーケティング→顧客）の3辺で構成。' },
+
+  // テーマ14：デジタル・グローバル・CSR
+  { front: 'コンテンツマーケティング', hint: 'プル型デジタル施策', back: '企業が有益・有用なコンテンツ（記事・動画・インフォグラフィック等）を継続的に提供し、潜在顧客を引きつける（プル型）戦略。SEO・SNS・メルマガ等を通じて、購買前の段階から信頼関係を構築する。' },
+  { front: 'グローカル戦略', hint: '標準化と適応化のバランス', back: '「グローバルに考え、ローカルに行動する（Think Globally, Act Locally）」。コアブランド・製品コンセプトは世界共通で標準化しつつ、プロモーション・流通・細部仕様は各国の文化・規制・嗜好に適応させる戦略。' },
+  { front: 'CSV（Creating Shared Value）', hint: 'CSRの発展形', back: 'ポーター&クラマーが提唱。企業が社会課題の解決を事業機会として捉え、経済的価値と社会的価値を同時に創造する概念。CSR（慈善・コスト）と異なり、社会課題解決がビジネス競争力の源泉になる。' },
+  { front: 'ダイナミックプライシング', hint: 'サービスの消滅性への対応', back: '需要・時間帯・残余在庫に応じてリアルタイムで価格を変動させる手法。ホテル・航空・スポーツ観戦等で活用。需要の多い時間帯は高く・少ない時間帯は低くすることで稼働率と収益を最大化する。' }
+];
+
+// ===== 状態管理 =====
+let progress = JSON.parse(localStorage.getItem('mkt1q_progress') || '{}');
+let currentFilter = 'all';
+let fcIndex = 0;
+let fcProgress = JSON.parse(localStorage.getItem('mkt1q_fc') || '{}');
+
+function saveProgress() {
+  localStorage.setItem('mkt1q_progress', JSON.stringify(progress));
+  updateStats();
+}
+
+function updateStats() {
+  const total = QUESTIONS.length;
+  const okList = Object.keys(progress).filter(k => progress[k] === 'ok');
+  const ngList = Object.keys(progress).filter(k => progress[k] === 'ng');
+  const answered = okList.length + ngList.length;
+  const rate = answered > 0 ? Math.round((okList.length / answered) * 100) : '-';
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-ok').textContent = okList.length;
+  document.getElementById('stat-ng').textContent = ngList.length;
+  document.getElementById('stat-rate').textContent = answered > 0 ? rate + '%' : '-';
+
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(t => {
+    const themeQs = QUESTIONS.filter(q => q.theme === String(t));
+    const okCount = themeQs.filter(q => progress[q.id] === 'ok').length;
+    const pct = themeQs.length > 0 ? Math.round((okCount / themeQs.length) * 100) : 0;
+    const el = document.getElementById('prog-' + t);
+    if (el) el.style.width = pct + '%';
+  });
+}
+
+// ===== ページ切り替え =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['home','input','quiz','flash','trend'].indexOf(id);
+  document.querySelectorAll('nav button')[idx].classList.add('active');
+
+  if (id === 'quiz') renderQuiz();
+  if (id === 'flash') renderFlash();
+  updateStats();
+}
+
+// ===== インプット：テーマ切り替え =====
+function showTheme(n, btn) {
+  document.querySelectorAll('.theme-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(i => {
+    const el = document.getElementById('theme-' + i);
+    if (el) el.style.display = (i === n) ? 'block' : 'none';
+  });
+}
+
+function goToTheme(n) {
+  showPage('input');
+  const tabs = document.querySelectorAll('.theme-tab');
+  showTheme(n, tabs[n-1]);
+}
+
+// ===== 問題演習 =====
+function renderQuiz() {
+  const list = document.getElementById('quiz-list');
+  let qs = QUESTIONS;
+  if (currentFilter === 'ng') {
+    qs = QUESTIONS.filter(q => progress[q.id] === 'ng');
+  } else if (currentFilter !== 'all') {
+    qs = QUESTIONS.filter(q => q.theme === currentFilter);
+  }
+
+  list.innerHTML = qs.map(q => {
+    const st = progress[q.id];
+    const badge = st === 'ok' ? '<span class="status-badge status-ok">✓ 理解済</span>'
+                 : st === 'ng' ? '<span class="status-badge status-ng">✗ 要復習</span>'
+                 : '';
+    const tagClass = {'1':'tag-1','2':'tag-2','3':'tag-3','4':'tag-4','ex':'tag-ex'}[q.theme] || 'tag-ex';
+    const tagLabel = {'1':'テーマ1','2':'テーマ2','3':'テーマ3','4':'テーマ4'}[q.theme] || '追加';
+    const yearTag = q.year === '昨年' ? '🔴 昨年出題' : '🟣 追加';
+
+    return `
+    <div class="question-card" id="card-${q.id}">
+      <div class="q-header" onclick="toggleQ('${q.id}')">
+        <span class="q-num">${q.num}</span>
+        <span class="q-theme-tag ${tagClass}">${tagLabel}</span>
+        <div style="flex:1;">
+          <div class="q-text">${q.text}</div>
+          <div class="q-keywords">キーワード：<span>${q.keywords.join(' ／ ')}</span> &nbsp;|&nbsp; ${yearTag}</div>
+        </div>
+        ${badge}
+        <span style="color:#aaa;font-size:18px;" id="arrow-${q.id}">▼</span>
+      </div>
+      <div class="q-body" id="body-${q.id}">
+        <div class="q-hint">💡 <strong>ヒント：</strong>${q.hint}</div>
+        <div class="q-answer" id="ans-${q.id}" style="display:none;">
+          <h4>✅ 模範解答</h4>
+          <p style="white-space:pre-line;">${q.answer}</p>
+        </div>
+        <div class="self-check">
+          <span>自己採点：</span>
+          <button class="btn-show" onclick="showAnswer('${q.id}')">解答を見る</button>
+          <button class="btn-ok" onclick="judge('${q.id}','ok')">✓ 理解できた</button>
+          <button class="btn-ng" onclick="judge('${q.id}','ng')">✗ 要復習</button>
+        </div>
+      </div>
+    </div>
+    `;
+  }).join('') || '<div class="card"><p style="color:var(--text-sub);text-align:center;padding:20px;">該当する問題がありません</p></div>';
+}
+
+function toggleQ(id) {
+  const body = document.getElementById('body-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+function showAnswer(id) {
+  document.getElementById('ans-' + id).style.display = 'block';
+}
+
+function judge(id, result) {
+  progress[id] = result;
+  saveProgress();
+  renderQuiz();
+}
+
+function filterQ(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.q-filter button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuiz();
+}
+
+// ===== フラッシュカード =====
+function renderFlash() {
+  document.getElementById('fc-count').textContent = FLASHCARDS.length;
+  renderFCCard();
+}
+
+function renderFCCard() {
+  const card = document.getElementById('flashcard');
+  card.classList.remove('flipped');
+  const fc = FLASHCARDS[fcIndex];
+  document.getElementById('fc-front').textContent = fc.front;
+  document.getElementById('fc-hint').textContent = 'ジャンル：' + fc.hint;
+  document.getElementById('fc-back').textContent = fc.back;
+  document.getElementById('fc-progress').textContent = (fcIndex + 1) + ' / ' + FLASHCARDS.length;
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+  renderFCCard();
+}
+
+function prevCard() {
+  fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+  renderFCCard();
+}
+
+function fcJudge(ok) {
+  fcProgress[fcIndex] = ok ? 'ok' : 'ng';
+  localStorage.setItem('mkt1q_fc', JSON.stringify(fcProgress));
+  nextCard();
+}
+
+// ===== 初期化 =====
+updateStats();
+</script>
+</body>
+</html>
